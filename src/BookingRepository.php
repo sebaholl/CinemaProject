@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 
-// Writes bookings, allocated seats, and invoices to the database.
+// Writes bookings and allocated seats to the database.
+// InvoiceRepository creates the invoice in the same transaction.
 final class BookingRepository
 {
     public function __construct(private PDO $db) {}
@@ -30,7 +31,7 @@ final class BookingRepository
         try {
             $this->db->beginTransaction();
 
-            // Lock the showing while we read its price and create the booking.
+            // Lock the showing while reading its price and creating the booking.
             // An admin price update must wait until this transaction finishes.
             $priceStmt = $this->db->prepare(
                 'SELECT price_kr
@@ -45,7 +46,7 @@ final class BookingRepository
                 throw new BookingException('Showing not found.');
             }
 
-            // Seat types were loaded from the database for this showing.
+            // Seat types came from the database for this showing.
             // Never use a total submitted by the browser.
             $priceById = [];
 
@@ -69,7 +70,6 @@ final class BookingRepository
             }
 
             $now = gmdate('Y-m-d H:i:s');
-            $today = gmdate('Y-m-d');
 
             // The seat-allocation trigger requires a confirmed booking.
             $stmt = $this->db->prepare(
@@ -105,19 +105,10 @@ final class BookingRepository
                 ]);
             }
 
-            // Mock checkout still creates an invoice record.
-            $invoiceStmt = $this->db->prepare(
-                'INSERT INTO Invoice
-                    (booking_id, booking_date, invoice_date, total)
-                 VALUES
-                    (:booking_id, :booking_date, :invoice_date, :total)'
-            );
-            $invoiceStmt->execute([
-                ':booking_id' => $bookingId,
-                ':booking_date' => $now,
-                ':invoice_date' => $today,
-                ':total' => $total,
-            ]);
+            // Reuse the same invoice creation method as the admin.
+            // It joins this transaction, so a failed invoice rolls back
+            // the booking and its seat allocations too.
+            (new InvoiceRepository($this->db))->createForBooking($bookingId);
 
             $this->db->commit();
 
