@@ -66,7 +66,12 @@ $heroBg = !empty($featured['backdrop'])
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-space-md">
                 <?php foreach ($nowShowing as $i => $movie): ?>
-                    <?php $isActive = ($i === 0); include __DIR__ . '/../partials/movie_card.php'; ?>
+                    <?php
+                    $isActive = ($i === 0);
+                    // Link to this movie's row in the showtimes section (only if it has a row this week).
+                    $cardHref = in_array($movie['id'], $scheduledMovieIds, true) ? '#movie-' . (int) $movie['id'] : null;
+                    include __DIR__ . '/../partials/movie_card.php';
+                    ?>
                 <?php endforeach; ?>
             </div>
         </div>

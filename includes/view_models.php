@@ -71,6 +71,7 @@ function vm_week_schedule(array $weekShowings, array $movieById, array $days): a
         $movie = $movieById[$mid] ?? null;
         if ($movie === null) { continue; }
         $schedule[] = [
+            'id'       => $movie->getId(), // used for the #movie-<id> anchor on the front page
             'title'    => $movie->getTitle(),
             'poster'   => $movie->getCoverImage() ?? 'https://placehold.co/400x600/101014/e94560/png?text=No+Poster',
             'duration' => $movie->getDurationMinutes(),

@@ -53,6 +53,7 @@ $nowShowing = array_map('vm_movie_card', array_slice($movieRepo->findAllWithUpco
 // Weekly programme matrix.
 $days     = week_days(7);
 $schedule = vm_week_schedule($showingRepo->findWeek(7), $movieById, $days);
+$scheduledMovieIds = array_column($schedule, 'id'); // movies that have a row below (poster cards link to them)
 
 // Latest news (first one highlighted).
 $events = [];

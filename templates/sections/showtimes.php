@@ -27,8 +27,8 @@
         <div
             class="w-full bg-surface-container-low rounded-xl p-space-md md:p-space-lg flex flex-col gap-space-lg overflow-x-auto">
             <?php foreach ($schedule as $row => $movie): ?>
-                <div
-                    class="min-w-[880px] flex gap-space-md items-start <?= $row > 0 ? 'pt-space-md border-t border-surface-container-highest/30' : '' ?>">
+                <div id="movie-<?= (int) $movie['id'] ?>" data-movie-row
+                    class="movie-row min-w-[880px] flex gap-space-md items-start <?= $row > 0 ? 'pt-space-md border-t border-surface-container-highest/30' : '' ?>">
 
                     <!-- Poster + title -->
                     <div class="w-32 flex-shrink-0 flex flex-col gap-space-xs">
