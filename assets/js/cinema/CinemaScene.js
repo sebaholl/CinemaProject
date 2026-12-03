@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { gsap } from 'gsap';
+import { ROW_DEPTH, ROW_RISE, WALKWAY_AFTER_ROW, WALKWAY_DEPTH, rowZ } from './hall-geometry.js';
 
 const COLORS = {
   available: 0x16295c,
@@ -279,13 +280,16 @@ export class CinemaScene {
     for (let row = 1; row < 8; row += 1) {
       // Each tier is a solid riser that fills down to the floor instead of a
       // thin slab floating above empty space.
-      const top = row * 0.36;
+      const top = row * ROW_RISE;
       const height = top - platformBase;
+      // The first tier behind the walkway is made deeper, so the walkway is a flat
+      // landing at that tier's height instead of a hole in the floor.
+      const extraDepth = row === WALKWAY_AFTER_ROW + 1 ? WALKWAY_DEPTH : 0;
       const platform = new THREE.Mesh(
-        new THREE.BoxGeometry(19, height, 1.6),
+        new THREE.BoxGeometry(19, height, ROW_DEPTH + extraDepth),
         platformMaterial,
       );
-      platform.position.set(0, platformBase + height / 2, -4.7 + row * 1.6);
+      platform.position.set(0, platformBase + height / 2, rowZ(row) - extraDepth / 2);
       platform.receiveShadow = true;
       platform.castShadow = true;
       this.scene.add(platform);
