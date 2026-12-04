@@ -78,12 +78,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                         'unit_price' => $price,
                     ];
 
-                    if ($description === '' && $quantity === '' && $price === '') {
+                    // New rows start with quantity 1. An unused row is still blank.
+                    if ($description === '' && $price === '') {
                         continue;
                     }
 
                     if ($description === '' || mb_strlen($description) > 255) {
-                        throw new DomainException('Each line needs a description of at most 255 characters.');
+                        throw new DomainException(
+                            'Each line needs a description of at most 255 characters.'
+                        );
                     }
 
                     if (!preg_match('/^[1-9][0-9]{0,3}$/D', $quantity)
@@ -92,15 +95,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     }
 
                     // Price is entered in kroner; convert directly to integer øre.
-                    if (!preg_match('/^(0|[1-9][0-9]{0,5})(?:\.([0-9]{1,2}))?$/D', $price, $match)) {
-                        throw new DomainException('Use prices such as 125 or 125.50, up to 100000.00.');
+                    if (!preg_match(
+                        '/^(0|[1-9][0-9]{0,5})(?:\.([0-9]{1,2}))?$/D',
+                        $price,
+                        $match
+                    )) {
+                        throw new DomainException(
+                            'Use prices such as 125 or 125.50, up to 100000.00.'
+                        );
                     }
 
                     $ore = (int) $match[1] * 100
                         + (int) str_pad($match[2] ?? '', 2, '0');
 
                     if ($ore > 10000000) {
-                        throw new DomainException('A unit price cannot exceed 100000.00 kr.');
+                        throw new DomainException(
+                            'A unit price cannot exceed 100000.00 kr.'
+                        );
                     }
 
                     $lines[] = [
