@@ -65,7 +65,7 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
                     <hr class="bk-divider">
                     <div class="bk-ticket">
                         <div class="bk-ticket__info">
-                            <span class="bk-muted"><?= (int) Pricing::STANDARD ?> kr standard incl.
+                            <span class="bk-muted"><?= (int) $showing['price'] ?> kr standard incl.
                                 <?= (int) Pricing::BOOKING_FEE ?> kr fee</span>
                         </div>
                         <div class="bk-stepper">
@@ -77,7 +77,7 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
                         </div>
                     </div>
                     <p class="bk-muted bk-note">Up to <?= (int) SeatRules::MAX_SEATS ?> seats per booking. Luxury seats
-                        cost <?= (int) Pricing::LUXURY ?> kr.</p>
+                        cost <?= (int) ($showing['price'] + Pricing::LUXURY_EXTRA) ?> kr.</p>
                 </article>
 
                 <article class="bk-card">
