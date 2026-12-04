@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 final class Database
 {
+    // Singleton: all repositories in one request reuse the same configured PDO.
+    // PHP starts a new process/request context for each web request, so this
+    // instance does not persist across visitors or requests.
     private static ?self $instance = null;
     private PDO $connection;
 
@@ -27,6 +30,7 @@ final class Database
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
+        // The booking rules compare screening times with UTC_TIMESTAMP().
         $this->connection->exec("SET time_zone = '+00:00'");
     }
 
@@ -47,6 +51,8 @@ final class Database
         return $this->connection;
     }
 
+    // Cloning or unserializing would create a second object without passing
+    // through the configured constructor. Disallow both for this singleton.
     private function __clone() {}
     public function __wakeup(): void
     {

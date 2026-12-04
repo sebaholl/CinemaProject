@@ -17,7 +17,6 @@ if ($loggedInUser !== null) {
 }
 
 $users = new UserRepository($pdo);
-$limiter = new RateLimiter($pdo);
 $error = null;
 $success = !empty($_SESSION['registration_complete']);
 unset($_SESSION['registration_complete']);
@@ -30,19 +29,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!csrf_check()) {
         http_response_code(403);
         $error = 'The form expired. Refresh the page and try again.';
-    } elseif (($wait = $limiter->secondsUntilAllowed(
-        'register_ip', client_ip(), RateLimiter::REGISTER_PER_IP
-    )) > 0) {
-        // Too many sign-up tries from this IP. Checked before any validation
-        // so a script cannot use this page to test which emails are taken.
+    } elseif (!(new RateLimiter($pdo))->allow('register', RateLimiter::clientIp(), 3, 3600)) {
         http_response_code(429);
-        header('Retry-After: ' . $wait);
-        $error = 'Too many sign-up attempts. Please wait '
-            . RateLimiter::describeWait($wait) . ' and try again.';
+        $error = 'Too many registration attempts. Please try again later.';
     } else {
-        // Every attempt that gets this far counts, successful or not.
-        $limiter->hit('register_ip', client_ip());
-
         $firstName = is_string($_POST['first_name'] ?? null)
             ? trim($_POST['first_name'])
             : '';
