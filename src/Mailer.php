@@ -62,12 +62,20 @@ final class Mailer
         string $toName,
         string $subject,
         string $htmlBody,
-        string $textBody
+        string $textBody,
+        ?string $replyToEmail = null,
+        ?string $replyToName = null
     ): bool {
         $toEmail = trim($toEmail);
         if (filter_var($toEmail, FILTER_VALIDATE_EMAIL) === false) {
             throw new InvalidArgumentException('Cannot send to an invalid email address.');
         }
+        if ($replyToEmail !== null
+            && (preg_match('/[\r\n\0]/', $replyToEmail) === 1
+                || filter_var($replyToEmail, FILTER_VALIDATE_EMAIL) === false)) {
+            throw new InvalidArgumentException('Cannot reply to an invalid email address.');
+        }
+        $replyToName = $this->stripBreaks($replyToName ?? '');
 
         // The api driver hands the parts over as data and lets Mailtrap assemble
         // the message, so it does not need any of the MIME building below.
@@ -79,7 +87,9 @@ final class Mailer
                 $this->stripBreaks($toName),
                 $this->stripBreaks($subject),
                 $htmlBody,
-                $textBody
+                $textBody,
+                $replyToEmail,
+                $replyToName
             );
         }
 
@@ -88,7 +98,10 @@ final class Mailer
         // Headers. self::header() removes CR/LF from each value.
         $headers = [
             'From'         => $this->addressHeader($this->fromName, $this->fromEmail),
-            'Reply-To'     => $this->addressHeader($this->fromName, $this->fromEmail),
+            'Reply-To'     => $this->addressHeader(
+                $replyToEmail === null ? $this->fromName : $replyToName,
+                $replyToEmail ?? $this->fromEmail
+            ),
             'MIME-Version' => '1.0',
             'Content-Type' => 'multipart/alternative; boundary="' . $boundary . '"',
             'Date'         => date(DATE_RFC2822),

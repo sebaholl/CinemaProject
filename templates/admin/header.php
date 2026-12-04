@@ -6,6 +6,7 @@ $adminLinks = [
     'company' => ['Company', 'company.php'],
     'hours' => ['Hours', 'hours.php'],
     'contact' => ['Contact info', 'contact.php'],
+    'contact_messages' => ['Messages', 'contact_messages.php'],
     'movies' => ['Movies', 'movies.php'],
     'showings' => ['Showings', 'showings.php'],
     'news' => ['News', 'news.php'],

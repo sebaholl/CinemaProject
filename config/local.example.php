@@ -10,6 +10,8 @@
 // need. Nested arrays are merged, so 'token' on its own is enough.
 
 return [
+    // Optional: send contact form messages to a specific owner address.
+    // 'contact' => ['owner_email' => 'owner@your-domain.example'],
     // Mailtrap: mailtrap.io -> Email Testing -> your inbox -> Integrations -> API.
     // Put the inbox id in the endpoint and the Api-Token in 'token'.
     'mail' => [
