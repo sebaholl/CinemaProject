@@ -27,9 +27,11 @@ CREATE TABLE Movie (
  genre VARCHAR(100) NOT NULL DEFAULT '',
  description TEXT NOT NULL,
  duration_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+ age_rating VARCHAR(20) NOT NULL DEFAULT 'Not rated',
+ release_date DATE NULL,
  cover_image VARCHAR(500) NULL,
- backdrop_image VARCHAR(500) NULL,      -- wide image for the front-page hero background
- is_featured TINYINT(1) NOT NULL DEFAULT 0  -- 1 = this movie headlines the hero
+ backdrop_image VARCHAR(500) NULL,
+ is_featured TINYINT(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE News (
  news_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -37,7 +39,8 @@ CREATE TABLE News (
  category VARCHAR(80) NOT NULL DEFAULT 'News',
  description TEXT NOT NULL,
  publication_date DATE NOT NULL,
- image VARCHAR(500) NULL
+ image VARCHAR(500) NULL,
+ admin_id INT UNSIGNED NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE CompanyInfo (
  company_info_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -72,6 +75,7 @@ CREATE TABLE Screening (
  screening_date DATE NOT NULL,
  screening_time TIME NOT NULL,
  format VARCHAR(60) NOT NULL DEFAULT '2D, Eng subs',
+ price_kr SMALLINT UNSIGNED NOT NULL DEFAULT 150,
  UNIQUE KEY uq_hall_screening_start (hall_id,screening_date,screening_time),
  CONSTRAINT fk_screening_movie FOREIGN KEY(movie_id) REFERENCES Movie(movie_id) ON DELETE RESTRICT,
  CONSTRAINT fk_screening_hall FOREIGN KEY(hall_id) REFERENCES MovieHall(hall_id) ON DELETE RESTRICT
