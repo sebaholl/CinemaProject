@@ -31,6 +31,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!csrf_check()) {
         http_response_code(400);
         $error = 'The form expired. Refresh the page and try again.';
+    } elseif (!(new RateLimiter($pdo))->allow('login', RateLimiter::clientIp(), 10, 900)) {
+        http_response_code(429);
+        $error = 'Too many login attempts. Please try again later.';
     } else {
         $identifier = is_string($_POST['identifier'] ?? null)
             ? trim($_POST['identifier'])

@@ -29,6 +29,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!csrf_check()) {
         http_response_code(403);
         $error = 'The form expired. Refresh the page and try again.';
+    } elseif (!(new RateLimiter($pdo))->allow('register', RateLimiter::clientIp(), 3, 3600)) {
+        http_response_code(429);
+        $error = 'Too many registration attempts. Please try again later.';
     } else {
         $firstName = is_string($_POST['first_name'] ?? null)
             ? trim($_POST['first_name'])

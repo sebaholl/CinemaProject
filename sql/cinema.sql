@@ -100,6 +100,14 @@ CREATE TABLE contact_message (
  CONSTRAINT chk_contact_message_delivery CHECK (delivery_status IN ('pending','sent','failed')),
  INDEX idx_contact_message_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Shared attempt counters survive new cookies and browser sessions.
+CREATE TABLE form_rate_limit (
+ scope VARCHAR(24) NOT NULL,
+ client_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ window_bucket INT UNSIGNED NOT NULL,
+ attempts SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+ PRIMARY KEY(scope,client_hash,window_bucket)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE MovieHall (
  hall_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

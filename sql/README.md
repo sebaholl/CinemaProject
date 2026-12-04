@@ -38,6 +38,7 @@ and `12`, while an older local database may not.
 | `11_manual_invoices.sql` | Optional booking ID and manual invoice lines | Invoice columns/InvoiceLine absent |
 | `12_movie_hero.sql` | Optional hero image and featured flag | Safe no-op if both columns exist |
 | `13_contact_messages.sql` | Contact form message backup table | Safe no-op if table exists |
+| `14_form_rate_limits.sql` | Shared counters for contact, login, registration and checkout | Safe no-op if table exists |
 
 `patches/` contains dated, targeted changes for installations created earlier
 in the course. Read each header before using it. The demo-date patches alter
