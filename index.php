@@ -50,9 +50,9 @@ foreach ($showingRepo->findToday() as $s) {
 // Poster row: movies that still have upcoming screenings (max 6).
 $nowShowing = array_map('vm_movie_card', array_slice($movieRepo->findAllWithUpcomingShowings(), 0, 6));
 
-// Weekly programme matrix.
-$days     = week_days(7);
-$schedule = vm_week_schedule($showingRepo->findWeek(7), $movieById, $days);
+// Programme matrix: SCHEDULE_DAYS days, shown SCHEDULE_VISIBLE_DAYS at a time (arrows page through).
+$days     = week_days(SCHEDULE_DAYS);
+$schedule = vm_week_schedule($showingRepo->findWeek(SCHEDULE_DAYS), $movieById, $days);
 $scheduledMovieIds = array_column($schedule, 'id'); // movies that have a row below (poster cards link to them)
 
 // Latest news (first one highlighted).

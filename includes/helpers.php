@@ -63,6 +63,15 @@ function format_duration(int $minutes): string
 
 // The next $count days starting today (UTC, to match the DB dates).
 // Used for the date pills and the weekly showtime matrix columns.
+// Front-page programme: how many days we load, and how many are visible at once.
+// The arrow on each movie row pages through the days in steps of SCHEDULE_VISIBLE_DAYS.
+if (!defined('SCHEDULE_DAYS')) {
+    define('SCHEDULE_DAYS', 21);
+}
+if (!defined('SCHEDULE_VISIBLE_DAYS')) {
+    define('SCHEDULE_VISIBLE_DAYS', 7);
+}
+
 function week_days(int $count = 7): array
 {
     $count = max(1, $count);

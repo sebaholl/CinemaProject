@@ -24,12 +24,28 @@ if ($customer === null) {
     exit('Customer account not found.');
 }
 
+// Send a small JSON answer for the cancel pop-up and stop.
+function json_reply(int $status, ?string $error): never
+{
+    http_response_code($status);
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => $error === null, 'error' => $error]);
+    exit;
+}
+
 $error = null;
 $notice = $_SESSION['profile_notice'] ?? null;
 unset($_SESSION['profile_notice']);
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    // The cancel pop-up sends its request with fetch() and wants JSON back.
+    // A normal form post (no JavaScript) still gets the old redirect.
+    $wantsJson = ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'fetch';
+
     if (!csrf_check()) {
+        if ($wantsJson) {
+            json_reply(403, 'The page expired. Refresh and try again.');
+        }
         http_response_code(403);
         $error = 'The form expired. Refresh the page and try again.';
     } elseif (($_POST['action'] ?? null) === 'details') {
@@ -114,6 +130,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $bookingId = $_POST['booking_id'] ?? null;
 
         if (!is_string($bookingId) || !ctype_digit($bookingId)) {
+            if ($wantsJson) {
+                json_reply(400, 'Invalid booking.');
+            }
             http_response_code(400);
             exit('Invalid booking.');
         }
@@ -125,8 +144,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         );
 
         if (!$cancelled) {
+            if ($wantsJson) {
+                json_reply(403, 'This booking can no longer be cancelled.');
+            }
             http_response_code(403);
             exit('This booking cannot be cancelled.');
+        }
+
+        if ($wantsJson) {
+            json_reply(200, null);
         }
 
         header('Location: ' . url('profile.php'), true, 303);
