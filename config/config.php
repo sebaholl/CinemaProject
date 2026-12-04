@@ -18,6 +18,10 @@ $config = [
     // base_url is the path part; together they make an absolute URL.
     'site_url' => 'http://localhost',
 
+    // Public contact form destination. If empty, use the first email entry
+    // managed under Admin -> Contact info.
+    'contact' => ['owner_email' => ''],
+
     // Ticket confirmation email.
     //   driver 'file' -> write the finished message to spool_dir as a .eml file and
     //                    read it with mailbox.php. Nothing leaves the machine.
