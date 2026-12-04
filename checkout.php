@@ -158,6 +158,14 @@ if (str_ends_with($cardRaw, '0000')) {
     exit;
 }
 
+// Limit booking writes per account across browser sessions.
+if (!(new RateLimiter($pdo))->allow('checkout', 'customer:' . $user['id'], 5, 900)) {
+    http_response_code(429);
+    render_card_form($screening, $allSeats, $seatIds,
+        'Too many bookings in a short time. Please try again later.');
+    exit;
+}
+
 // Payment "succeeded" — create the booking (this is the real seat lock).
 // Attribute it to the logged-in customer, or the demo guest until login exists.
 try {

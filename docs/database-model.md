@@ -21,8 +21,8 @@ erDiagram
     AdminUser |o--o{ News : authors
 ```
 
-`CompanyInfo`, `OpeningHours`, `SpecialHours`, `ContactInfo`, and
-`contact_message` are independent content tables. `OpeningHours.weekday` is
+`CompanyInfo`, `OpeningHours`, `SpecialHours`, `ContactInfo`, `contact_message`,
+and `form_rate_limit` are independent tables. `OpeningHours.weekday` is
 the key (1 = Monday); `SpecialHours.special_date` is unique. A manual invoice
 has `Invoice.booking_id = NULL` and stores its customer details and line items
 directly. A booking invoice references exactly one booking, enforced by
@@ -50,6 +50,7 @@ directly. A booking invoice references exactly one booking, enforced by
 | SpecialHours | special_hours_id | Unique special_date; closed or valid open/close times |
 | ContactInfo | contact_info_id | kind address/phone/email, label and value |
 | contact_message | contact_message_id | Valid delivery status; UTC submission time |
+| form_rate_limit | (scope, client_hash, window_bucket) | Atomic count for one action and fixed time window; stores a hash, not the raw IP |
 
 `BookingSeat.screening_id` repeats the booking's screening ID intentionally.
 The composite foreign key ensures it matches its Booking; the unique pair

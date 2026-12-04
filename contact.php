@@ -30,15 +30,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         || $_POST['website'] !== '') {
         http_response_code(400);
         $error = 'Could not submit the form.';
-    } elseif (time() - (int) ($_SESSION['contact_last_submission_at'] ?? 0) < 60) {
-        http_response_code(429);
-        $error = 'Please wait one minute before sending another message.';
     } else {
         try {
             $message = ContactMessage::fromInput($_POST);
+            if (!(new RateLimiter($pdo))->allow('contact', RateLimiter::clientIp(), 1, 60)) {
+                http_response_code(429);
+                throw new DomainException('Please wait one minute before sending another message.');
+            }
             $repository = new ContactMessageRepository($pdo);
             $messageId = $repository->create($message);
-            $_SESSION['contact_last_submission_at'] = time();
 
             $recipient = config('contact')['owner_email'] ?? '';
             if (!is_string($recipient) || $recipient === '') {
