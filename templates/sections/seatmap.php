@@ -126,6 +126,16 @@ $seatLegend = [
                     <span class="font-caption-label text-caption-label text-on-surface-variant"><?= (int) $availableCount ?> seats available</span>
                 </div>
 
+                <!-- Legend (sits right under the heading) -->
+                <div class="mt-space-md pb-space-md border-b border-surface-container-highest/30 flex flex-wrap items-center gap-x-space-lg gap-y-space-sm">
+                    <?php foreach ($seatLegend as [$cls, $seatType, $label]): ?>
+                        <span class="flex items-center gap-space-xs font-caption-label text-caption-label text-on-surface-variant">
+                            <span class="seat seat--legend <?= e($cls) ?>" style="pointer-events:none;"><?= seat_icon($seatType) ?></span>
+                            <?= e($label) ?>
+                        </span>
+                    <?php endforeach; ?>
+                </div>
+
                 <?php if ($view === '3d'): ?>
                     <!-- 3D view: mount point for the Three.js seat picker prototype -->
                     <div class="mt-space-lg">
@@ -164,16 +174,6 @@ $seatLegend = [
                         </div>
                     </div>
                 <?php endif; ?>
-
-                <!-- Legend -->
-                <div class="mt-space-xl pt-space-md border-t border-surface-container-highest/30 flex flex-wrap items-center gap-x-space-lg gap-y-space-sm">
-                    <?php foreach ($seatLegend as [$cls, $seatType, $label]): ?>
-                        <span class="flex items-center gap-space-xs font-caption-label text-caption-label text-on-surface-variant">
-                            <span class="seat seat--legend <?= e($cls) ?>" style="pointer-events:none;"><?= seat_icon($seatType) ?></span>
-                            <?= e($label) ?>
-                        </span>
-                    <?php endforeach; ?>
-                </div>
             </div>
         </div>
     </div>

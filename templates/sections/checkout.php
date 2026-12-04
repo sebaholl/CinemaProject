@@ -51,7 +51,7 @@ $cardError = $cardError ?? null;
                 </div>
             <?php endif; ?>
 
-            <form method="post" action="<?= e(url('checkout.php')) ?>" class="mt-space-md flex flex-col gap-space-md" autocomplete="off">
+            <form id="payment-form" method="post" action="<?= e(url('checkout.php')) ?>" class="mt-space-md flex flex-col gap-space-md" autocomplete="off">
                 <?= csrf_field() ?>
                 <input type="hidden" name="step" value="pay">
 
@@ -95,3 +95,61 @@ $cardError = $cardError ?? null;
         </div>
     </div>
 </section>
+
+<!-- "Processing payment" screen. Hidden until the card form is submitted. -->
+<style>
+    #payment-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        background: rgba(0, 0, 0, 0.88);
+    }
+    #payment-overlay.is-active { display: flex; }
+    #payment-overlay .spinner {
+        width: 64px;
+        height: 64px;
+        border: 6px solid rgba(255, 255, 255, 0.18);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: payment-spin 0.9s linear infinite;
+    }
+    @keyframes payment-spin { to { transform: rotate(360deg); } }
+</style>
+
+<div id="payment-overlay" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p class="font-body-bold text-body-bold text-on-surface">Processing payment...</p>
+</div>
+
+<script>
+    // Show the spinner for a short moment, then send the form to PHP as normal.
+    // The real payment check still happens on the server in checkout.php.
+    (function () {
+        var form = document.getElementById('payment-form');
+        var overlay = document.getElementById('payment-overlay');
+        var submitting = false;
+
+        form.addEventListener('submit', function (event) {
+            if (submitting) { return; }          // second pass: let it through
+            event.preventDefault();
+            if (!form.checkValidity()) {         // let the browser show field errors
+                form.reportValidity();
+                return;
+            }
+            submitting = true;
+            overlay.classList.add('is-active');
+            setTimeout(function () { form.submit(); }, 2500);
+        });
+
+        // If the user comes back with the Back button, don't leave the spinner up.
+        window.addEventListener('pageshow', function () {
+            submitting = false;
+            overlay.classList.remove('is-active');
+        });
+    })();
+</script>
