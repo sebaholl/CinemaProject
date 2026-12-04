@@ -7,6 +7,17 @@ function e($value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+// The visitor's IP address, used as the subject of rate limits.
+// We only trust REMOTE_ADDR. Headers like X-Forwarded-For are written by the
+// client, so an attacker could invent a new "IP" on every request and never be
+// limited. If the live host sits behind a proxy/CDN, REMOTE_ADDR will be the
+// proxy's address; then it must be swapped for the host's trusted header.
+function client_ip(): string
+{
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    return is_string($ip) && $ip !== '' ? $ip : 'unknown';
+}
+
 // Build a link to a page, e.g. url('movies.php')
 function url(string $path = ''): string
 {

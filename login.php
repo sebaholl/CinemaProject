@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 
 $pdo = Database::getInstance()->getConnection();
 $auth = new Auth($pdo);
+$limiter = new RateLimiter($pdo);
 
 $error = null;
 $identifier = '';
@@ -39,7 +40,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             ? $_POST['password']
             : '';
 
-        if ($auth->login($identifier, $password)) {
+        // Rate limit BEFORE touching the password. Two counters: one per IP (one
+        // machine trying many accounts) and one per account name (many machines
+        // trying one account). Whichever is full blocks the attempt.
+        // Unknown names are counted too, so the block says nothing about
+        // whether an account exists.
+        $ip = client_ip();
+        $wait = max(
+            $limiter->secondsUntilAllowed('login_ip', $ip, RateLimiter::LOGIN_PER_IP),
+            $limiter->secondsUntilAllowed('login_account', $identifier, RateLimiter::LOGIN_PER_ACCOUNT)
+        );
+
+        if ($wait > 0) {
+            http_response_code(429);
+            header('Retry-After: ' . $wait);
+            $error = 'Too many failed log-in attempts. Please wait '
+                . RateLimiter::describeWait($wait) . ' and try again.';
+        } elseif ($auth->login($identifier, $password)) {
+            // Success: this account starts fresh. The IP counter is NOT cleared,
+            // otherwise an attacker could log into their own account to reset it.
+            $limiter->clear('login_account', $identifier);
+
             $user = $auth->currentUser();
 
             if ($user['role'] === 'admin') {
@@ -54,9 +75,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
             header('Location: ' . $destination, true, 303);
             exit;
-        }
+        } else {
+            // Wrong credentials: count the failure against both counters.
+            $limiter->hit('login_ip', $ip);
+            $limiter->hit('login_account', $identifier);
 
-        $error = 'Wrong email or password.';
+            $error = 'Wrong email or password.';
+        }
     }
 }
 

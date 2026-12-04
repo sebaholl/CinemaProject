@@ -58,7 +58,7 @@
                             <div class="day-col flex flex-col gap-space-xs transition-opacity" data-day-col="<?= (int) $i ?>">
                                 <!-- Date header repeated above every movie's showings, not just the first row -->
                                 <div
-                                    class="-mt-1 flex items-start justify-center pb-space-sm border-b border-surface-container-highest/20 font-body-bold text-[11px] leading-none text-on-surface">
+                                    class="flex items-start justify-center pt-1 pb-space-sm border-b border-surface-container-highest/20 font-body-bold text-[11px] leading-tight text-on-surface">
                                     <?= e($day['label']) ?></div>
                                 <div class="flex flex-col gap-space-xs">
                                     <?php foreach ($movie['days'][$i] as $slot): ?>

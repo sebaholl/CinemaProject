@@ -34,17 +34,23 @@
     }
     rows.forEach(setupRow);
 
-    // --- Date pills: click a date to highlight that day's column (and jump back to week 1) ---
+    // --- Date pills: click a date to highlight that day's column (and jump back to week 1); click it again to undo ---
     if (!pills.length) return;
 
+    // Which day the user has picked. null = normal view (first pill styled, no columns dimmed).
+    var selectedDay = null;
+
     function selectDay(day) {
+        selectedDay = day;
+        var firstPill = pills[0].dataset.dayPill;
         pills.forEach(function (pill) {
-            var isActive = pill.dataset.dayPill === day;
+            // In the normal view (day === null) the first pill looks active, like on page load.
+            var isActive = pill.dataset.dayPill === (day === null ? firstPill : day);
             activeClasses.forEach(function (c) { pill.classList.toggle(c, isActive); });
             idleClasses.forEach(function (c) { pill.classList.toggle(c, !isActive); });
         });
         columns.forEach(function (col) {
-            col.classList.toggle('opacity-40', col.dataset.dayCol !== day);
+            col.classList.toggle('opacity-40', day !== null && col.dataset.dayCol !== day);
         });
         document.querySelectorAll('[data-day-viewport]').forEach(function (v) {
             v.scrollTo({ left: 0, behavior: 'smooth' });
@@ -52,6 +58,9 @@
     }
 
     pills.forEach(function (pill) {
-        pill.addEventListener('click', function () { selectDay(pill.dataset.dayPill); });
+        pill.addEventListener('click', function () {
+            // Clicking the selected pill again un-selects it and returns to the normal view.
+            selectDay(selectedDay === pill.dataset.dayPill ? null : pill.dataset.dayPill);
+        });
     });
 })();
