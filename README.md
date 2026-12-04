@@ -1,1 +1,12 @@
 # CinemaProject
+
+## Database setup and design
+
+For a fresh install and safe upgrades, read [sql/README.md](sql/README.md).
+The current ER diagram, relational model, and view/trigger usage are in
+[docs/database-model.md](docs/database-model.md). `sql/cinema.sql` is the
+hand-written, full fresh-install schema and fictional demo dataset.
+
+The live site is not configured in this repository. A local `localhost` URL
+does not provide an externally accessible link; hosting needs its own database,
+private `config/local.php`, deployment, and a live email delivery test.
