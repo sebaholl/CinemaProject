@@ -58,7 +58,9 @@ final class MailtrapApiClient
         string $toName,
         string $subject,
         string $htmlBody,
-        string $textBody
+        string $textBody,
+        ?string $replyToEmail = null,
+        ?string $replyToName = null
     ): bool {
         $payload = [
             'from'    => ['email' => $fromEmail, 'name' => $fromName],
@@ -67,6 +69,12 @@ final class MailtrapApiClient
             'text'    => $textBody,
             'html'    => $htmlBody,
         ];
+        if ($replyToEmail !== null) {
+            $payload['reply_to'] = [
+                'email' => $replyToEmail,
+                'name' => $replyToName ?? '',
+            ];
+        }
 
         $json = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         if ($json === false) {
