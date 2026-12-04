@@ -10,8 +10,6 @@
             <div class="space-y-space-xs">
                 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">This Week's Programme &amp;
                     Showtimes</h2>
-                <p class="font-body-regular text-body-regular text-on-surface-variant">Select a date to reserve your
-                    favorite seats in our 6 custom-designed auditoriums.</p>
             </div>
 
             <!-- Date pills (behaviour in assets/js/main.js) -->

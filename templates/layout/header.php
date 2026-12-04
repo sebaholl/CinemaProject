@@ -39,7 +39,7 @@ $navIdle   = 'font-body-regular text-body-regular text-on-surface-variant hover:
     <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-space-lg">
         <div class="flex items-center gap-space-md">
             <a href="<?= e(url('index.php')) ?>">
-                <img alt="<?= e(SITE_NAME) ?> Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Wgklp-IoZZWWXW6f6Y2FciAAXeJarrNmPSCRcBmjw6Fl07oApJml9_jpOYN_YBl6t2SRKnJ6epmUg6LINLtI1iPQYqsVw3RhOVFUk7eXMh3HEXr3BukCBLEEso6tz58Rx9UxyzR7jjMGBC6qIikyjvtDxRrItxS3QDUGEioamWFhF0u6nL8_Y6usT8MdPGOovItnDKoxMOXVlZDpZXhNqwV-XDQW6cNnUqLe8xHUedouiF4FZspvEGzOH1">
+                <img alt="<?= e(SITE_NAME) ?> Logo" class="h-10 md:h-12 w-auto object-contain" src="<?= e(asset('img/logo.png')) ?>">
             </a>
         </div>
 
