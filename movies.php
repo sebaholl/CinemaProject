@@ -8,10 +8,10 @@ $currentPage = 'movies';
 $pdo    = Database::getInstance()->getConnection();
 $movies = array_map('vm_movie_card', (new MovieRepository($pdo))->findAll());
 
-// Movies that have showings in the weekly programme on the front page.
+// Movies that have showings in the programme on the front page.
 // Only these get a link (to their row there); the rest stay plain cards.
 $scheduledMovieIds = [];
-foreach ((new ShowingRepository($pdo))->findWeek(7) as $s) {
+foreach ((new ShowingRepository($pdo))->findWeek(SCHEDULE_DAYS) as $s) {
     $scheduledMovieIds[$s->getMovieId()] = true;
 }
 
