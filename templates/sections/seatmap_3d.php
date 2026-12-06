@@ -48,7 +48,7 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
 
             <div class="hud-right">
                 <div class="controls">
-                    <a class="button button--ghost" href="<?= e($backUrl) ?>">Return to 2D view</a>
+                    <a class="button button--ghost" id="back-2d" data-base="<?= e($backUrl) ?>" href="<?= e($backUrl) ?>">Return to 2D view</a>
                     <button class="button button--ghost" id="reset-view" type="button">Reset view</button>
                 </div>
 

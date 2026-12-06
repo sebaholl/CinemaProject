@@ -102,6 +102,31 @@ html {
     100% { box-shadow: 0 0 0 2px rgba(255, 81, 103, 0), 0 0 24px rgba(255, 81, 103, 0); }
 }
 
+/* "3D view" button above the seat map */
+.view-toggle {
+    display: inline-flex;
+}
+.view-toggle__item {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .6rem 1.1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: .8125rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #c9c5cc;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+}
+/* Coloured so it stands out */
+.view-toggle__item--3d {
+    color: #fff;
+    background: rgba(255, 81, 103, .85);
+}
+a.view-toggle__item--3d:hover { background: #ff5167; }
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .day-viewport { scroll-behavior: auto; }
