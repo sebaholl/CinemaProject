@@ -6,6 +6,7 @@ $pageTitle = 'Home';
 $currentPage = 'home';
 
 $pdo         = Database::getInstance()->getConnection();
+$company     = (new CompanyRepository($pdo))->find();
 $movieRepo   = new MovieRepository($pdo);
 $showingRepo = new ShowingRepository($pdo);
 $newsRepo    = new NewsRepository($pdo);
@@ -80,6 +81,13 @@ foreach ($newsRepo->findLatest(3) as $index => $news) {
 require __DIR__ . '/templates/layout/header.php';
 require __DIR__ . '/templates/sections/hero.php';
 ?>
+
+<?php if ($company !== null && trim((string) $company['description']) !== ''): ?>
+    <section class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-xl">
+        <h2 class="text-2xl font-bold mb-4">About our cinema</h2>
+        <p class="whitespace-pre-line text-on-surface-variant max-w-3xl"><?= e($company['description']) ?></p>
+    </section>
+<?php endif; ?>
 
 <?php
 require __DIR__ . '/templates/sections/showtimes.php';

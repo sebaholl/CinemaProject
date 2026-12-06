@@ -8,6 +8,7 @@ $currentPage = 'movies';
 
 $pdo = Database::getInstance()->getConnection();
 $repository = new MovieRepository($pdo);
+$venues = (new ShowingRepository($pdo))->hallOptions();
 
 $movies = array_map('vm_movie_card', $repository->findAll());
 $detailsById = [];
@@ -60,5 +61,22 @@ require __DIR__ . '/templates/layout/header.php';
             </div>
         <?php endforeach; ?>
     </div>
+</section>
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pb-space-xl">
+    <h2 class="font-headline-lg text-subheading text-on-surface mb-space-md">Our auditoriums</h2>
+    <?php if ($venues === []): ?>
+        <p>No auditoriums are listed yet.</p>
+    <?php else: ?>
+        <ul class="grid gap-space-md sm:grid-cols-2 md:grid-cols-3">
+            <?php foreach ($venues as $venue): ?>
+                <li class="rounded-xl bg-surface-container-low p-space-md">
+                    <h3 class="font-body-bold text-on-surface"><?= e($venue['name']) ?></h3>
+                    <?php if (trim((string) $venue['description']) !== ''): ?>
+                        <p class="mt-space-xs text-on-surface-variant"><?= e($venue['description']) ?></p>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
 </section>
 <?php require __DIR__ . '/templates/layout/footer.php'; ?>
