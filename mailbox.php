@@ -7,12 +7,12 @@ declare(strict_types=1);
 //
 // Locked down three ways, because the spooled files contain customer names and
 // addresses: the folder is denied by storage/.htaccess, this page 404s unless the
-// driver is 'file' (i.e. never on the live server), and it requires a login.
+// driver is 'file', and this page requires an admin login.
 require_once __DIR__ . '/includes/bootstrap.php';
 
 $mailConfig = config('mail');
 
-// On the live server the driver is 'mail', so this page does not exist at all.
+// Production should use a real mail driver configured in config/local.php.
 if (($mailConfig['driver'] ?? '') !== 'file') {
     http_response_code(404);
     exit('Not found.');
@@ -21,6 +21,10 @@ if (($mailConfig['driver'] ?? '') !== 'file') {
 $pdo  = Database::getInstance()->getConnection();
 $auth = new Auth($pdo);
 $auth->requireLogin();
+if (($auth->currentUser()['role'] ?? null) !== 'admin') {
+    http_response_code(403);
+    exit('Admin access required.');
+}
 
 $spool = (string) ($mailConfig['spool_dir'] ?? '');
 $files = [];
@@ -72,7 +76,7 @@ require __DIR__ . '/templates/layout/header.php';
     <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Dev mailbox</h1>
     <p class="mt-space-sm text-on-surface-variant">
         Emails written to <code><?= e($spool) ?></code> by the <code>file</code> mail driver.
-        Switch the driver to <code>mail</code> in <code>config/config.php</code> to send for real.
+        Configure a real mail driver in the private <code>config/local.php</code> to send for real.
     </p>
 
     <?php if ($files === []): ?>

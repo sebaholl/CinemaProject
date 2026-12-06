@@ -1,5 +1,7 @@
 <?php
-// Site + database settings. On the live server, only this file should need changing.
+// Shared development defaults. Do not put credentials or live-domain settings here.
+// Each machine/server uses an ignored config/local.php for its own URLs, database,
+// mail transport and ticket secret; see config/local.example.php.
 //
 // Single source of truth: the $config array returned at the bottom.
 //   - The Database class (src/Database.php) reads $config['db'] to open the PDO
@@ -9,7 +11,8 @@
 //     expose those as define()s built from the same array.
 
 $config = [
-    // URL path where the project lives. '' if the site is at the domain root.
+    // Development fallback; override in config/local.php on each machine.
+    // Use '' when the site is at the domain root.
     'base_url' => '/CinemaProject',
     'site_name' => 'Lumen Cinema',
 
@@ -22,74 +25,23 @@ $config = [
     // managed under Admin -> Contact info.
     'contact' => ['owner_email' => ''],
 
-    // Ticket confirmation email.
-    //   driver 'file' -> write the finished message to spool_dir as a .eml file and
-    //                    read it with mailbox.php. Nothing leaves the machine.
-    //   driver 'api'  -> post it to Mailtrap over HTTPS (src/MailtrapApiClient.php).
-    //                    USE THIS ONE: this network blocks outbound SMTP but not
-    //                    HTTPS. Fill in the api block below.
-    //   driver 'smtp' -> talk to a mail server ourselves over a socket
-    //                    (src/SmtpClient.php). Built and tested, but it cannot
-    //                    get out of this network - the connection opens, then
-    //                    EHLO never gets a reply. Same against Gmail, so it is
-    //                    the network blocking SMTP, not Mailtrap.
-    //   driver 'mail' -> hand the message to PHP mail(). Only works where sendmail
-    //                    is set up - that means the live server, not XAMPP on a Mac.
+    // Local default: save mail in storage/mail/ (see mailbox.php).
+    // Configure a real sender and driver in local.php for live delivery.
     'mail' => [
-        'driver'     => 'api',
-        'from_email' => 'noreply@lumencinema.test',
+        'driver'     => 'file',
+        'from_email' => 'noreply@example.test',
         'from_name'  => 'Lumen Cinema',
         'spool_dir'  => __DIR__ . '/../storage/mail',
-
-        // Mailtrap sandbox: a fake inbox for development. Mail sent to it is
-        // caught and shown on mailtrap.io instead of being delivered, so a test
-        // booking can never email a real person by accident.
-        //
-        // For the 'api' driver: mailtrap.io -> Email Testing -> your inbox ->
-        // Integrations -> choose "API" (not SMTP). That page shows an Api-Token
-        // and a send URL ending in your inbox id. Put the token in 'token' and
-        // replace INBOX_ID in the endpoint with that number.
-        // --- SANDBOX (current) -------------------------------------------
-        // Catches everything, delivers nothing. Every test customer works.
-        // Read the mail at https://mailtrap.io/inboxes
         'api' => [
-            // Inbox 5039254 = "My Sandbox" on the Clifton Benjamin account.
-            'endpoint' => 'https://sandbox.api.mailtrap.io/api/send/5039254',
-
-            // Deliberately empty here. The real token lives in config/local.php,
-            // which is git-ignored, so it never reaches GitHub. Copy
-            // config/local.example.php to config/local.php and fill it in.
+            'endpoint' => '',
             'token'    => '',
             'timeout'  => 20,
         ],
-
-        // --- LIVE (real delivery) ----------------------------------------
-        // To really deliver to an inbox, swap the api block above for this one
-        // AND change from_email to the demo-domain address, because Mailtrap
-        // only accepts a sender on a domain you have set up.
-        //
-        //   'from_email' => 'hello@<your-demo-domain>',
-        //   'api' => [
-        //       'endpoint' => 'https://send.api.mailtrap.io/api/send',
-        //       'token'    => '<the Email Sending token>',
-        //       'timeout'  => 20,
-        //   ],
-        //
-        // Important limit: the free demo domain only delivers to the address
-        // the Mailtrap account was registered with (clifton2405@gmail.com).
-        // Bookings by the seeded demo customers (alice@example.test etc.) will
-        // be refused - the booking still succeeds and the ticket still shows on
-        // screen, you just get the "could not email" notice. Book as customer 4
-        // (clifton2405@gmail.com) to get a real email.
-
-        // For the 'smtp' driver (same inbox, Integrations -> "SMTP"): the username
-        // and password shown there belong to the inbox, not to your account.
-        // Blocked on this network - see the driver notes above.
         'smtp' => [
-            'host'        => 'sandbox.smtp.mailtrap.io',
+            'host'        => '',
             'port'        => 2525,
-            'username'    => '',   // <- paste the Mailtrap inbox username
-            'password'    => '',   // <- paste the Mailtrap inbox password
+            'username'    => '',
+            'password'    => '',
             'encryption'  => 'tls',
             'timeout'     => 20,
             'client_name' => 'localhost',
@@ -97,11 +49,11 @@ $config = [
         ],
     ],
 
-    // Secret used to derive the printed ticket code from a booking id.
-    // Change this on the live server.
+    // Development placeholder only. Set a random private value in local.php
+    // before putting the site online.
     'ticket_secret' => 'change-me-on-the-live-server',
 
-    // Database connection (used by src/Database.php from build step 2 onward).
+    // Local XAMPP defaults. The live host/name/user/password belong in local.php.
     'db' => [
         'host' => '127.0.0.1', // 127.0.0.1 forces TCP; avoids XAMPP socket issues
         'port' => 3306,

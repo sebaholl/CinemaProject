@@ -15,3 +15,6 @@ the differences from those earlier drafts.
 The live site is not configured in this repository. A local `localhost` URL
 does not provide an externally accessible link; hosting needs its own database,
 private `config/local.php`, deployment, and a live email delivery test.
+For deployment, copy `config/local.example.php` to the Git-ignored `config/local.php`
+on the server and set the URL, database, mail and ticket-secret values there.
+Never edit or commit production credentials in `config/config.php`.
