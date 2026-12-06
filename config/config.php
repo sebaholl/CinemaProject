@@ -144,25 +144,4 @@ if (!defined('SITE_URL')) {
     define('SITE_URL', $config['site_url']);
 }
 
-// TEMPORARY: login/registration is not built yet, but a Booking needs a customer_id.
-// Bookings are attributed to this demo customer for now. When real login exists,
-// replace reads of this constant with the logged-in user's id.
-if (!defined('GUEST_CUSTOMER_ID')) {
-    define('GUEST_CUSTOMER_ID', 1);
-}
-
-// Legacy DB constants kept for any older code; new code uses $config['db'].
-if (!defined('DB_HOST')) {
-    define('DB_HOST', $config['db']['host']);
-}
-if (!defined('DB_NAME')) {
-    define('DB_NAME', $config['db']['name']);
-}
-if (!defined('DB_USER')) {
-    define('DB_USER', $config['db']['user']);
-}
-if (!defined('DB_PASS')) {
-    define('DB_PASS', $config['db']['password']);
-}
-
 return $config;

@@ -146,7 +146,7 @@ final class ShowingRepository
     public function hallOptions(): array
     {
         $stmt = $this->db->prepare(
-            'SELECT hall_id,name FROM MovieHall ORDER BY name'
+            'SELECT hall_id,name,description FROM MovieHall ORDER BY name'
         );
         $stmt->execute();
         return $stmt->fetchAll();
