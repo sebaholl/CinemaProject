@@ -2,6 +2,8 @@
 
 This describes the **current fresh-install schema** in `sql/cinema.sql`.
 Older local databases must be upgraded separately; see [`sql/README.md`](../sql/README.md).
+The submitted diagrams are [ER-Movie](../DB_Diagrams/ER-Movie.drawio.png)
+and [RDMCinema](../DB_Diagrams/RDMCinema.png).
 
 ## Entity relationships
 
