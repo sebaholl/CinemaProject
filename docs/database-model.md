@@ -2,12 +2,16 @@
 
 This describes the **current fresh-install schema** in `sql/cinema.sql`.
 Older local databases must be upgraded separately; see [`sql/README.md`](../sql/README.md).
+The editable [final conceptual ER diagram](../DB_Diagrams/Cinema_ER_Final.drawio)
+uses Chen notation: rectangles for entities, diamonds for relationships, ovals
+for representative attributes, and cardinalities next to relationship lines.
+Its two pages cover the booking model and the content/support entities.
 The original [ER-Movie](../DB_Diagrams/ER-Movie.drawio.png) and
 [RDMCinema](../DB_Diagrams/RDMCinema.png) images document an earlier model.
 They omit tables added later (such as contact messages, opening hours and manual
 invoice lines), so **do not present them as diagrams of the final schema**.
-Use the current relationships and relational model below when preparing the
-exam report; refresh the exported diagrams before submission.
+The relational model below gives the complete columns and keys for the final
+schema; export the revised diagrams before submitting the exam report.
 
 ## Entity relationships
 
