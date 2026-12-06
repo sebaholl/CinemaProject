@@ -15,6 +15,9 @@
     var decBtn = document.querySelector('[data-step="dec"]');
     var incBtn = document.querySelector('[data-step="inc"]');
     var seats  = document.querySelectorAll('[data-seat]');
+    var link3dEls   = document.querySelectorAll('[data-3d-link]');   // the 2D/3D toggle
+    var seatViewEl  = document.getElementById('seat-view-link');      // "see the view from your seat"
+    var seatViewLbl = document.getElementById('seat-view-label');
 
     if (!countEl || !seats.length) return;
 
@@ -123,10 +126,38 @@
         // Store chosen seat ids for the PHP side.
         fieldEl.value = selected.map(function (s) { return s.dataset.seatId; }).join(',');
 
+        updateLinksTo3d();
+
         // Steppers reflect the limits.
         countEl.textContent = target;
         decBtn.disabled = target <= 1;
         incBtn.disabled = target >= MAX_SEATS;
+    }
+
+    // Keep the links to the 3D view in sync with the current selection, so switching
+    // views carries the chosen seats over (?seats=ids) and the "view from your seat"
+    // link also names the seat to look from (?seat_view=id, the middle seat of the group).
+    function updateLinksTo3d() {
+        var ids = selected.map(function (s) { return s.dataset.seatId; }).join(',');
+        var sorted = selected.slice().sort(function (a, b) {
+            return (a.dataset.row - b.dataset.row) || (a.dataset.num - b.dataset.num);
+        });
+        var middle = sorted[Math.floor((sorted.length - 1) / 2)];
+
+        link3dEls.forEach(function (a) {
+            var base = a.dataset.base || (a.dataset.base = a.getAttribute('href'));
+            a.href = ids ? base + '&seats=' + ids : base;
+        });
+
+        if (seatViewEl) {
+            seatViewEl.hidden = !middle;
+            if (middle) {
+                var base = seatViewEl.dataset.base;
+                seatViewEl.href = base + '&seats=' + ids + '&seat_view=' + middle.dataset.seatId;
+                seatViewLbl.textContent = 'See the view from Row ' + middle.dataset.row +
+                    ' · Seat ' + middle.dataset.num + ' in 3D';
+            }
+        }
     }
 
     // Re-pick the block from the same starting seat whenever the ticket count changes,
@@ -160,6 +191,23 @@
 
     decBtn.addEventListener('click', function () { setTarget(target - 1); });
     incBtn.addEventListener('click', function () { setTarget(target + 1); });
+
+    // Coming back from the 3D view: ?seats=12,13,14 restores that selection.
+    // Only used if every seat is still free; the server re-checks everything at checkout anyway.
+    (function restoreFromUrl() {
+        var raw = new URLSearchParams(window.location.search).get('seats');
+        if (!raw) return;
+        var wanted = raw.split(',').map(function (id) { return id.trim(); }).filter(Boolean);
+        var found = [];
+        wanted.forEach(function (id) {
+            seats.forEach(function (seat) { if (seat.dataset.seatId === id) found.push(seat); });
+        });
+        if (!found.length || found.length !== wanted.length || found.length > MAX_SEATS) return;
+        found.sort(function (a, b) { return (a.dataset.row - b.dataset.row) || (a.dataset.num - b.dataset.num); });
+        target = found.length;
+        anchor = found[0];
+        selectBlock(found);
+    })();
 
     render();
 })();
