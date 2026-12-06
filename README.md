@@ -8,10 +8,9 @@ The current ER diagram, relational model, and view/trigger usage are in
 hand-written, full fresh-install schema; the optional fictional demo dataset is
 split into ordered files under `sql/seed/`. For the exam hand-in,
 `sql/cinema_full.sql` combines the schema and test data into one complete script.
-The editable [Chen-style ER diagram](DB_Diagrams/Cinema_ER_Final.drawio) shows
-the current model in two pages. Earlier image drafts remain in
-[DB_Diagrams](DB_Diagrams); see [docs/database-model.md](docs/database-model.md)
-for the differences from those drafts and the complete relational model.
+The original ER and relational diagrams are in [DB_Diagrams](DB_Diagrams);
+see [docs/database-model.md](docs/database-model.md) for the current model and
+the differences from those earlier drafts.
 
 The live site is not configured in this repository. A local `localhost` URL
 does not provide an externally accessible link; hosting needs its own database,
