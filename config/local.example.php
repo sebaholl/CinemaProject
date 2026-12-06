@@ -1,34 +1,38 @@
 <?php
-// TEMPLATE. Copy this file to config/local.php and fill in your own values:
-//
-//     cp config/local.example.php config/local.php
-//
-// config/local.php is git-ignored, so secrets stay off GitHub and each of us can
-// point the project at our own database, URL and Mailtrap inbox.
-//
-// Only the keys you actually set are replaced - delete the blocks you do not
-// need. Nested arrays are merged, so 'token' on its own is enough.
+// Copy to config/local.php and change only the values relevant to this machine.
+// local.php is ignored by Git. Never commit real passwords, tokens or secrets.
+// The array is merged over the shared development defaults in config/config.php.
 
 return [
-    // Optional: send contact form messages to a specific owner address.
-    // 'contact' => ['owner_email' => 'owner@your-domain.example'],
-    // Mailtrap: mailtrap.io -> Email Testing -> your inbox -> Integrations -> API.
-    // Put the inbox id in the endpoint and the Api-Token in 'token'.
-    'mail' => [
-        'api' => [
-            // 'endpoint' => 'https://sandbox.api.mailtrap.io/api/send/YOUR_INBOX_ID',
-            'token' => 'YOUR_MAILTRAP_API_TOKEN',
-        ],
-    ],
+    // XAMPP example: '/DWP/CinemaProject'. Domain root on simply.com: ''.
+    // 'base_url' => '/DWP/CinemaProject',
+    // 'site_url' => 'https://lumen-cinema.dk',
 
-    // Where the project sits on your machine. This is the setting that keeps
-    // changing between branches - set it here once and stop editing config.php.
-    // 'base_url' => '/CinemaProject',
-    // 'site_url' => 'http://localhost',
-
-    // Only needed if your MySQL differs from the defaults in config.php.
+    // Required on the live server; keep the credentials provided by the host
+    // out of Git. The local XAMPP defaults need no override if they work.
     // 'db' => [
-    //     'user'     => 'root',
-    //     'password' => '',
+    //     'host' => 'your-db-host',
+    //     'port' => 3306,
+    //     'name' => 'your-db-name',
+    //     'user' => 'your-db-user',
+    //     'password' => 'your-private-db-password',
+    // ],
+
+    // Generate a different, random value for each live installation.
+    // 'ticket_secret' => 'replace-with-a-long-random-secret',
+
+    // Optional: send contact form messages to a specific owner address.
+    // Otherwise the first email in Admin -> Contact info is used.
+    // 'contact' => ['owner_email' => 'owner@example.com'],
+
+    // Choose a real delivery method for the live site. For local tests, the
+    // shared defaults can be overridden with your own Mailtrap inbox.
+    // 'mail' => [
+    //     'driver' => 'api',
+    //     'from_email' => 'noreply@your-verified-domain.example',
+    //     'api' => [
+    //         'endpoint' => 'https://send.api.mailtrap.io/api/send',
+    //         'token' => 'your-private-api-token',
+    //     ],
     // ],
 ];
