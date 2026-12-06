@@ -29,7 +29,12 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
       "imports": {
         "three": "<?= e(asset('js/vendor/three.module.js')) ?>",
         "three/addons/": "<?= e(asset('js/vendor/three-addons/')) ?>",
-        "gsap": "<?= e(asset('js/vendor/gsap.js')) ?>"
+        "gsap": "<?= e(asset('js/vendor/gsap.js')) ?>"<?php
+        // Our own modules are imported with plain "./x.js" paths, so the browser would
+        // cache them forever. Re-map each one to its ?v=filemtime URL so edits show up.
+        foreach (['CinemaScene', 'seat-layout', 'hall-geometry'] as $module): ?>,
+        "<?= e(url('assets/js/cinema/' . $module . '.js')) ?>": "<?= e(asset('js/cinema/' . $module . '.js')) ?>"<?php endforeach; ?>
+
       }
     }
     </script>
@@ -60,7 +65,7 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
                     <hr class="bk-divider">
                     <div class="bk-ticket">
                         <div class="bk-ticket__info">
-                            <span class="bk-muted"><?= (int) Pricing::STANDARD ?> kr standard incl.
+                            <span class="bk-muted"><?= (int) $showing['price'] ?> kr standard incl.
                                 <?= (int) Pricing::BOOKING_FEE ?> kr fee</span>
                         </div>
                         <div class="bk-stepper">
@@ -72,7 +77,7 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
                         </div>
                     </div>
                     <p class="bk-muted bk-note">Up to <?= (int) SeatRules::MAX_SEATS ?> seats per booking. Luxury seats
-                        cost <?= (int) Pricing::LUXURY ?> kr.</p>
+                        cost <?= (int) ($showing['price'] + Pricing::LUXURY_EXTRA) ?> kr.</p>
                 </article>
 
                 <article class="bk-card">

@@ -158,6 +158,14 @@ if (str_ends_with($cardRaw, '0000')) {
     exit;
 }
 
+// Limit booking writes per account across browser sessions.
+if (!(new RateLimiter($pdo))->allow('checkout', 'customer:' . $user['id'], 5, 900)) {
+    http_response_code(429);
+    render_card_form($screening, $allSeats, $seatIds,
+        'Too many bookings in a short time. Please try again later.');
+    exit;
+}
+
 // Payment "succeeded" — create the booking (this is the real seat lock).
 // Attribute it to the logged-in customer, or the demo guest until login exists.
 try {
@@ -165,6 +173,28 @@ try {
 } catch (BookingException $e) {
     render_card_form($screening, $allSeats, $seatIds, $e->getMessage());
     exit;
+}
+
+// Email the customer their ticket. This happens AFTER the booking is committed and
+// must never be allowed to undo it: the seats are paid for and locked, so a mail
+// server having a bad day is not a reason to fail the purchase. Anything that goes
+// wrong is logged and the customer still gets the confirmation page, which shows
+// the same ticket.
+$_SESSION['ticket_mail'] = ['sent' => false, 'to' => ''];
+
+try {
+    $ticket = $bookRepo->findTicket(
+        $booking->getId(),
+        (int) $user['id'],
+        config_value('ticket_secret')
+    );
+
+    if ($ticket !== null) {
+        $sent = (new TicketMailer(new Mailer(config('mail'))))->sendConfirmation($ticket);
+        $_SESSION['ticket_mail'] = ['sent' => $sent, 'to' => $ticket->getCustomerEmail()];
+    }
+} catch (Throwable $e) {
+    error_log('Ticket email failed for booking ' . $booking->getId() . ': ' . $e->getMessage());
 }
 
 // Done. Clear the pending selection and redirect (Post/Redirect/Get) so a refresh
@@ -191,7 +221,10 @@ function render_card_form($screening, array $allSeats, array $seatIds, ?string $
     foreach ($seatIds as $id) {
         if (!isset($byId[$id])) { continue; }
         $seat  = $byId[$id];
-        $price = Pricing::priceFor($seat->getSeatType());
+        $price = Pricing::priceFor(
+            $seat->getSeatType(),
+            $screening->getPriceKr()
+        );
         $total += $price;
         $orderSeats[] = ['label' => $seat->getRowLabel() . $seat->getSeatNumber(), 'price' => $price];
     }

@@ -66,3 +66,44 @@ main > :last-child {
 
 /* Spacer that stands in for a seat position (keeps rows aligned where there is an aisle) */
 .seat-gap { width: 1.75rem; height: 1.75rem; display: inline-block; }
+
+/* --- Front page: showtime rows page through the dates with the row arrows --- */
+/* The viewport shows 7 day columns; the track holds all of them side by side. */
+.day-viewport {
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+.day-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 6 * 0.25rem) / 7); /* 7 visible, 0.25rem = space-xs gap */
+    gap: 0.25rem;
+}
+.day-col { scroll-snap-align: start; }
+
+/* --- Front page: poster cards scroll to the movie's row in the showtimes --- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Keep the row clear of the fixed header when we scroll to it */
+.movie-row {
+    scroll-margin-top: 7rem;
+}
+
+/* Brief highlight so the customer sees which movie they landed on */
+.movie-row:target {
+    animation: movie-row-flash 1.8s ease-out;
+}
+
+@keyframes movie-row-flash {
+    0%   { box-shadow: 0 0 0 2px rgba(255, 81, 103, 0.9), 0 0 24px rgba(255, 81, 103, 0.35); }
+    100% { box-shadow: 0 0 0 2px rgba(255, 81, 103, 0), 0 0 24px rgba(255, 81, 103, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .day-viewport { scroll-behavior: auto; }
+    .movie-row:target { animation: none; }
+}

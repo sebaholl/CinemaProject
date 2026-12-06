@@ -88,7 +88,7 @@ function showToast(message) {
 
 // --- Client mirror of the "no single gap" rule (friendly message only) ----------
 // Returns true if booking `selectedIds` would strand a lone empty seat between two
-// occupied seats in any row. Row ends are treated as open (a gap by the aisle is ok).
+// occupied seats in any row. Row ends are treated as open (a single empty seat at the end of a row is ok).
 function wouldLeaveSingleGap(selectedIds) {
   const chosen = new Set(selectedIds);
   const rows = {};

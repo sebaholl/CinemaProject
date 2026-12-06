@@ -71,6 +71,7 @@ function vm_week_schedule(array $weekShowings, array $movieById, array $days): a
         $movie = $movieById[$mid] ?? null;
         if ($movie === null) { continue; }
         $schedule[] = [
+            'id'       => $movie->getId(), // used for the #movie-<id> anchor on the front page
             'title'    => $movie->getTitle(),
             'poster'   => $movie->getCoverImage() ?? 'https://placehold.co/400x600/101014/e94560/png?text=No+Poster',
             'duration' => $movie->getDurationMinutes(),
@@ -82,7 +83,7 @@ function vm_week_schedule(array $weekShowings, array $movieById, array $days): a
 
 // Seat map rows for the booking page. Matches templates/sections/seatmap.php.
 // @param Seat[] $seats
-function vm_seat_rows(array $seats): array
+function vm_seat_rows(array $seats, int $standardPrice = Pricing::STANDARD): array
 {
     $rows = [];
     foreach ($seats as $seat) {
@@ -96,7 +97,7 @@ function vm_seat_rows(array $seats): array
             'num'   => $seat->getSeatNumber(),
             'type'  => $seat->getSeatType(),
             'state' => $seat->isSold() ? 'sold' : 'available',
-            'price' => Pricing::priceFor($seat->getSeatType()),
+            'price' => Pricing::priceFor($seat->getSeatType(), $standardPrice),
         ];
     }
     ksort($rows);

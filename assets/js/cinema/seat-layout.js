@@ -4,10 +4,13 @@
 // (the real database id) so the booking panel can post it back to PHP.
 //
 // Positions are computed here, not stored in the DB, so the backend stays simple.
-// Our halls are a uniform 8 rows (A–H) of 10 seats, with a centre aisle.
+// Our halls are a uniform 8 rows (A–H) of 10 seats side by side (no centre aisle),
+// with one walkway between row F and row G — same as the 2D seat map.
+// Row depth/height and the walkway live in hall-geometry.js.
 
-const SPACING = 1.05;   // gap between seats in a row
-const AISLE_GAP = 0.72; // extra gap at the centre aisle
+import { rowY, rowZ } from './hall-geometry.js';
+
+const SPACING = 1.05;   // distance between seat centres in a row
 const SEATS_PER_ROW = 10;
 
 // 'A' -> 0, 'B' -> 1, ... matches the step/platform tiers CinemaScene builds.
@@ -27,9 +30,8 @@ export function buildSeatLayout(apiSeats) {
     const count = countsByRow[seat.row] || SEATS_PER_ROW;
     const seatIndex = seat.number - 1; // 0-based position in the row
 
-    const rowWidth = (count - 1) * SPACING + AISLE_GAP;
-    const isRightOfAisle = seatIndex >= count / 2;
-    const x = seatIndex * SPACING - rowWidth / 2 + (isRightOfAisle ? AISLE_GAP : 0);
+    // One continuous row, centred on x = 0.
+    const x = (seatIndex - (count - 1) / 2) * SPACING;
 
     return {
       id: seat.id,              // "A1" — label used by the scene for display/lookup
@@ -42,8 +44,8 @@ export function buildSeatLayout(apiSeats) {
       status: seat.status,      // "available" | "occupied"
       position: {
         x,
-        y: -0.1 + rowIndex * 0.36,
-        z: -4.7 + rowIndex * 1.6,
+        y: rowY(rowIndex),
+        z: rowZ(rowIndex),
       },
     };
   });

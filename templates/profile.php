@@ -176,9 +176,15 @@
             ?>
 
             <?php if ($canCancel): ?>
+                <?php
+                // "Friday 12 December 2026 at 18:30" - shown in the pop-up.
+                $when = $screeningStarts->format('l j F Y \a\t H:i');
+                ?>
                 <form method="post"
                       action="<?= e(url('profile.php')) ?>"
-                      class="mt-4">
+                      class="mt-4"
+                      data-cancel-form
+                      data-when="<?= e($when) ?>">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="cancel_booking">
                     <input type="hidden"
@@ -192,15 +198,131 @@
             <?php endif; ?>
         </article>
     <?php endforeach; ?>
+
+    <form method="post"
+          action="<?= e(url('logout.php')) ?>"
+          class="mt-space-lg">
+        <?= csrf_field() ?>
+
+        <button type="submit"
+                class="px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary">
+            Log out
+        </button>
+    </form>
 </section>
 
-<form method="post"
-      action="<?= e(url('logout.php')) ?>"
-      class="mt-space-lg">
-    <?= csrf_field() ?>
+<!-- Cancel booking pop-up. One dialog, its text is swapped by the script below. -->
+<div id="cancel-modal"
+     class="hidden fixed inset-0 z-50 items-center justify-center bg-black/70 p-space-md"
+     role="dialog" aria-modal="true" aria-labelledby="cancel-modal-text">
+    <div class="w-full max-w-[420px] p-space-lg rounded-xl bg-surface-container-low text-center shadow-2xl">
+        <p id="cancel-modal-text" class="text-on-surface"></p>
+        <p id="cancel-modal-error" role="alert" class="hidden mt-space-sm text-error"></p>
 
-    <button type="submit"
-            class="px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary">
-        Log out
-    </button>
-</form>
+        <div id="cancel-modal-confirm" class="mt-space-lg">
+          <div class="flex gap-space-sm justify-center">
+            <button type="button" id="cancel-modal-yes"
+                    class="px-space-lg py-space-sm rounded-xl bg-primary-container text-on-primary">
+                Yes, cancel
+            </button>
+            <button type="button" id="cancel-modal-return"
+                    class="px-space-lg py-space-sm rounded-xl bg-surface-container-highest text-on-surface">
+                Return
+            </button>
+          </div>
+        </div>
+
+        <div id="cancel-modal-done" class="hidden mt-space-lg">
+            <button type="button" id="cancel-modal-ok"
+                    class="px-space-lg py-space-sm rounded-xl bg-primary-container text-on-primary">
+                Ok
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Cancel pop-up: ask first, cancel with fetch(), then show the result.
+(function () {
+    var modal = document.getElementById('cancel-modal');
+    var text = document.getElementById('cancel-modal-text');
+    var errorBox = document.getElementById('cancel-modal-error');
+    var confirmRow = document.getElementById('cancel-modal-confirm');
+    var doneRow = document.getElementById('cancel-modal-done');
+    var yesBtn = document.getElementById('cancel-modal-yes');
+    var currentForm = null;
+    var currentWhen = '';
+
+    // Write "before <bold when> after" without innerHTML, so the date is never read as HTML.
+    function setMessage(before, when, after) {
+        var bold = document.createElement('strong');
+        bold.className = 'font-bold';
+        bold.textContent = when;
+        text.replaceChildren(before, bold, after);
+    }
+
+    function show(el, on) {
+        el.classList.toggle('hidden', !on);
+    }
+
+    function openModal(form) {
+        currentForm = form;
+        currentWhen = form.dataset.when;
+        setMessage('Are you sure you want to cancel this booking for ', currentWhen, '?');
+        show(errorBox, false);
+        show(confirmRow, true);
+        show(doneRow, false);
+        yesBtn.disabled = false;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        currentForm = null;
+    }
+
+    document.querySelectorAll('[data-cancel-form]').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            openModal(form);
+        });
+    });
+
+    document.getElementById('cancel-modal-return').addEventListener('click', closeModal);
+
+    // Clicking the dark background also closes the question (not the "cancelled" message).
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal && !confirmRow.classList.contains('hidden')) closeModal();
+    });
+
+    yesBtn.addEventListener('click', function () {
+        if (!currentForm) return;
+        yesBtn.disabled = true;
+
+        fetch(currentForm.action, {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'fetch' },
+            body: new FormData(currentForm)
+        })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                if (!data.ok) throw new Error(data.error || 'Could not cancel the booking.');
+                setMessage('Your booking for ', currentWhen, ' is cancelled.');
+                show(confirmRow, false);
+                show(doneRow, true);
+            })
+            .catch(function (err) {
+                errorBox.textContent = err.message;
+                show(errorBox, true);
+                yesBtn.disabled = false;
+            });
+    });
+
+    // Ok reloads the page so the booking shows as cancelled.
+    document.getElementById('cancel-modal-ok').addEventListener('click', function () {
+        window.location.reload();
+    });
+})();
+</script>
