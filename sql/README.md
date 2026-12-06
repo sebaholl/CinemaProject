@@ -4,20 +4,33 @@
 
 1. Create a **new, empty** MySQL 8.0.16+ database named `cinema` with `utf8mb4`
    (MariaDB 10.4 with enforced `CHECK` constraints also tested).
-2. Import `cinema.sql` once. It contains the **current full schema**, indexes,
-   two views, booking triggers, and fictional demo records in that order. All
-   later feature tables are included; do **not** run `06`–`13` on this fresh DB.
-3. Configure `config/local.php` for your machine. The example film schedule is
+2. Import `cinema.sql` once. It creates the **current full schema**, indexes,
+   two views, and booking triggers. All later feature tables are included; do
+   **not** run the numbered upgrade scripts on this fresh DB.
+3. For a local demo, import the following files **one at a time, in order**:
+
+   | Order | File | Contents |
+   | --- | --- | --- |
+   | 1 | `seed/01_content.sql` | Demo users, movies, halls, news and contact details |
+   | 2 | `seed/02_seats.sql` | 80 seats per hall, with seat categories |
+   | 3 | `seed/03_programme.sql` | Three weeks of daily showings |
+   | 4 | `seed/04_bookings.sql` | Sample bookings, seats and invoices |
+
+   The seed files contain fictional data, including accounts with a known
+   password. **Do not import them into a public database.** For a production
+   installation, import only the schema and create real accounts and content.
+4. Configure `config/local.php` for your machine. The example film schedule is
    relative to the import day. Change demo admin/customer passwords before any
    public deployment; preferably seed a live database with new accounts instead.
 
-The file deliberately begins with `USE cinema;`: selecting another database in
-phpMyAdmin alone does not override this. When installing to a differently named
-hosting database, make a **copy** of the SQL file and replace that line with the
-actual database name before importing. Keep the committed source unchanged.
+Every SQL file deliberately begins with `USE cinema;`: selecting another database
+in phpMyAdmin alone does not override this. When installing to a differently
+named database, make copies of the files you intend to import and replace that
+line with the actual database name in **each copy**. Keep the committed source
+unchanged.
 
-**Never import `cinema.sql` into a database with existing bookings.** It is a
-fresh-install script with `CREATE TABLE` and seeded IDs; it is not an upgrade.
+**Never import `cinema.sql` or the seed files into an existing installation.**
+They are fresh-install scripts with `CREATE TABLE` and fixed demo IDs, not upgrades.
 
 ## Existing installations
 
