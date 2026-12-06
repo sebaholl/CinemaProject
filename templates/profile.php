@@ -198,18 +198,19 @@
             <?php endif; ?>
         </article>
     <?php endforeach; ?>
+
+    <form method="post"
+          action="<?= e(url('logout.php')) ?>"
+          class="mt-space-lg">
+        <?= csrf_field() ?>
+
+        <button type="submit"
+                class="px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary">
+            Log out
+        </button>
+    </form>
 </section>
 
-<form method="post"
-      action="<?= e(url('logout.php')) ?>"
-      class="mt-space-lg">
-    <?= csrf_field() ?>
-
-    <button type="submit"
-            class="px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary">
-        Log out
-    </button>
-</form>
 <!-- Cancel booking pop-up. One dialog, its text is swapped by the script below. -->
 <div id="cancel-modal"
      class="hidden fixed inset-0 z-50 items-center justify-center bg-black/70 p-space-md"
