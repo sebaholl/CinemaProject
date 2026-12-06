@@ -2,12 +2,13 @@
 
 This describes the **current fresh-install schema** in `sql/cinema.sql`.
 Older local databases must be upgraded separately; see [`sql/README.md`](../sql/README.md).
-The original [ER-Movie](../DB_Diagrams/ER-Movie.drawio.png) and
-[RDMCinema](../DB_Diagrams/RDMCinema.png) images document an earlier model.
-They omit tables added later (such as contact messages, opening hours and manual
-invoice lines), so **do not present them as diagrams of the final schema**.
-Use the current relationships and relational model below when preparing the
-exam report; refresh the exported diagrams before submission.
+The [ER-Movie](../DB_Diagrams/ER-Movie.drawio.png) image is an earlier,
+conceptual draft; it omits later features and should not be presented as a
+complete diagram of the final schema. The updated
+[RDMCinema](../DB_Diagrams/RDMCinema.png) image is a **logical 3NF target**
+that includes the current entities. It intentionally omits redundant and
+calculated physical columns. The tables below describe the actual SQL schema;
+do not use the logical image as an exact inventory of its columns.
 
 ## Entity relationships
 
@@ -63,6 +64,11 @@ The composite foreign key ensures it matches its Booking; the unique pair
 `(screening_id, seat_id)` then prevents two active allocations for one showing.
 The cancellation trigger deletes those allocations, making the seats available
 again, and writes `booking_log`. Invoice totals remain as historical records.
+The logical RDM image omits this duplicate screening ID, the derived
+`front_page_showing.showing_date`, calculated invoice amounts, and legacy
+contact fields in `CompanyInfo`. Keep the actual SQL constraints in place;
+changing the physical schema to the logical design requires coordinated
+application and double-booking protection changes.
 
 ## Database objects used by the PHP application
 
