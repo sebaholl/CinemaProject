@@ -4,6 +4,11 @@
 
 1. Create a **new, empty** MySQL 8.0.16+ database named `cinema` with `utf8mb4`
    (MariaDB 10.4 with enforced `CHECK` constraints also tested).
+   For the exam hand-in, `cinema_full.sql` is the **single complete SQL script**:
+   it contains this hand-authored schema and all fictional test data, views and
+   triggers. Import it once into the empty database, and **skip steps 2 and 3**.
+   It combines the smaller authored files for the required single-file delivery;
+   it is not a phpMyAdmin export.
 2. Import `cinema.sql` once. It creates the **current full schema**, indexes,
    two views, and booking triggers. All later feature tables are included; do
    **not** run the numbered upgrade scripts on this fresh DB.
@@ -29,7 +34,7 @@ named database, make copies of the files you intend to import and replace that
 line with the actual database name in **each copy**. Keep the committed source
 unchanged.
 
-**Never import `cinema.sql` or the seed files into an existing installation.**
+**Never import `cinema_full.sql`, `cinema.sql` or the seed files into an existing installation.**
 They are fresh-install scripts with `CREATE TABLE` and fixed demo IDs, not upgrades.
 
 ## Existing installations

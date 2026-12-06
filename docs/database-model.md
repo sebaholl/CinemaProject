@@ -2,8 +2,12 @@
 
 This describes the **current fresh-install schema** in `sql/cinema.sql`.
 Older local databases must be upgraded separately; see [`sql/README.md`](../sql/README.md).
-The submitted diagrams are [ER-Movie](../DB_Diagrams/ER-Movie.drawio.png)
-and [RDMCinema](../DB_Diagrams/RDMCinema.png).
+The original [ER-Movie](../DB_Diagrams/ER-Movie.drawio.png) and
+[RDMCinema](../DB_Diagrams/RDMCinema.png) images document an earlier model.
+They omit tables added later (such as contact messages, opening hours and manual
+invoice lines), so **do not present them as diagrams of the final schema**.
+Use the current relationships and relational model below when preparing the
+exam report; refresh the exported diagrams before submission.
 
 ## Entity relationships
 
