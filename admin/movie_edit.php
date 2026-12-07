@@ -71,10 +71,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $validPoster = $poster === ''
             || (
                 strlen($poster) <= 500
-                && filter_var($poster, FILTER_VALIDATE_URL) !== false
-                && parse_url($poster, PHP_URL_SCHEME) === 'https'
-                && parse_url($poster, PHP_URL_USER) === null
-                && parse_url($poster, PHP_URL_PASS) === null
+                && (
+                    (filter_var($poster, FILTER_VALIDATE_URL) !== false
+                        && parse_url($poster, PHP_URL_SCHEME) === 'https'
+                        && parse_url($poster, PHP_URL_USER) === null
+                        && parse_url($poster, PHP_URL_PASS) === null)
+                    || (preg_match(
+                        '~\Aassets/img/[a-z0-9][a-z0-9._-]*\.(?:png|jpe?g|webp|svg)\z~iD',
+                        $poster
+                    ) === 1 && is_file(__DIR__ . '/../' . $poster))
+                )
             );
 
         if ($form['title'] === ''
@@ -88,7 +94,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             || mb_strlen($form['age_rating']) > 20
             || !$validReleaseDate
             || !$validPoster) {
-            $error = 'Check the title, genre, description, duration, age rating, release date and HTTPS poster URL.';
+            $error = 'Check the title, genre, description, duration, age rating, release date and poster image path.';
         } else {
             $movie = [
                 'title' => $form['title'],
@@ -178,8 +184,8 @@ require __DIR__ . '/../templates/admin/header.php';
 
     <label class="block">
         Poster HTTPS URL (optional)
-        <input type="url" name="cover_image" maxlength="500"
-               placeholder="https://example.com/poster.jpg"
+        <input type="text" name="cover_image" maxlength="500"
+               placeholder="assets/img/poster.png or https://example.com/poster.jpg"
                value="<?= e($form['cover_image']) ?>"
                class="block w-full rounded-xl bg-surface-container-low p-3">
     </label>
