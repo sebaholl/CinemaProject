@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="The Odyssey illustrated poster">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101c2b"/><stop offset=".62" stop-color="#8a5c51"/><stop offset="1" stop-color="#151e2a"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#sky)"/>
+  <circle cx="300" cy="250" r="103" fill="#e7b989" opacity=".68"/>
+  <path d="M0 390q75-32 160 1t240-5v214H0Z" fill="#172534"/>
+  <path d="M0 430q93-17 185 5t215-7M0 471q120-21 207 4t193-4" fill="none" stroke="#789098" stroke-opacity=".4" stroke-width="4"/>
+  <path d="M87 347h235l-37 33H134Z" fill="#0a1520"/>
+  <path d="M186 348V155l89 164h-89M177 184l-64 143h64" fill="#e7d2ab" opacity=".89"/>
+  <path d="M186 151v203" stroke="#07131b" stroke-width="7"/>
+  <text x="200" y="72" text-anchor="middle" fill="#efe2c7" font-family="Arial,sans-serif" font-size="13" letter-spacing="5">LUMEN CINEMA</text>
+  <text x="200" y="528" text-anchor="middle" fill="#fff2d6" font-family="Arial,sans-serif" font-weight="700" font-size="47" letter-spacing="3">THE ODYSSEY</text>
+</svg>

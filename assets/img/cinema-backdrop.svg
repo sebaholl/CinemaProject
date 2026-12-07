@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Cinema auditorium backdrop">
+  <defs><radialGradient id="light"><stop stop-color="#45344b"/><stop offset="1" stop-color="#0a0c11"/></radialGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#7c424f"/><stop offset="1" stop-color="#2b1d2c"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#light)"/>
+  <path d="M320 95h960l-105 465H425Z" fill="url(#screen)" stroke="#bb8790" stroke-opacity=".45" stroke-width="9"/>
+  <path d="M0 800q400-300 800-180t800 180v100H0Z" fill="#101016"/>
+  <g fill="#251e2b" stroke="#4b303a" stroke-width="3">
+    <path d="M55 800q155-175 320 0v100H55ZM450 800q155-175 320 0v100H450ZM845 800q155-175 320 0v100H845ZM1240 800q155-175 320 0v100h-320Z"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="The Influencer Project illustrated poster">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#291533"/><stop offset=".6" stop-color="#431e3b"/><stop offset="1" stop-color="#160f25"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#ff8e9b"/><stop offset="1" stop-color="#8d407e"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <circle cx="200" cy="261" r="154" fill="none" stroke="#ec98bc" stroke-opacity=".27" stroke-width="20"/>
+  <circle cx="200" cy="261" r="119" fill="none" stroke="#ffc0cf" stroke-opacity=".22" stroke-width="3"/>
+  <rect x="113" y="122" width="174" height="307" rx="25" fill="#120e1d" stroke="#f2a4c4" stroke-width="5"/>
+  <rect x="126" y="147" width="148" height="255" rx="9" fill="url(#screen)"/>
+  <circle cx="200" cy="239" r="45" fill="#3b2444"/>
+  <path d="M137 362q0-80 63-80t63 80" fill="#3b2444"/>
+  <path d="M149 174h102M149 384h77" stroke="#ffdee8" stroke-opacity=".65" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="200" cy="416" r="7" fill="#efb6d2"/>
+  <text x="200" y="73" text-anchor="middle" fill="#e9b7d0" font-family="Arial,sans-serif" font-size="13" letter-spacing="5">LUMEN CINEMA</text>
+  <text x="200" y="513" text-anchor="middle" fill="#fff0f4" font-family="Arial,sans-serif" font-weight="700" font-size="35" letter-spacing="2">THE INFLUENCER</text>
+  <text x="200" y="551" text-anchor="middle" fill="#fff0f4" font-family="Arial,sans-serif" font-weight="700" font-size="33" letter-spacing="4">PROJECT</text>
+</svg>

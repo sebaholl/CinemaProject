@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Cinema news illustration">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#282037"/><stop offset="1" stop-color="#111017"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <path d="M56 306q173-115 346-24t342-17" stroke="#fc506a" stroke-width="4" opacity=".55" fill="none"/>
+  <circle cx="406" cy="210" r="111" fill="none" stroke="#ff526a" stroke-width="16" opacity=".72"/>
+  <circle cx="406" cy="210" r="42" fill="#ff526a"/>
+  <path d="M406 99v222M295 210h222M330 134l152 152M330 286l152-152" stroke="#ff526a" stroke-width="8" opacity=".4"/>
+  <text x="400" y="395" text-anchor="middle" fill="#f9ebee" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="8">LUMEN CINEMA NEWS</text>
+</svg>

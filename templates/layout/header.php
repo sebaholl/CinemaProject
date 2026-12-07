@@ -52,9 +52,6 @@ $navIdle   = 'font-body-regular text-body-regular text-on-surface-variant hover:
         </nav>
 
         <div class="flex items-center gap-space-md">
-            <button aria-label="Search screenings and movies" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
-                <span class="material-symbols-outlined">search</span>
-            </button>
             <div class="flex items-center gap-space-sm">
     <?php if ($navUser !== null): ?>
         <?php if ($navUser['role'] === 'customer'): ?>
