@@ -22,10 +22,10 @@ INSERT INTO Movie(movie_id,title,genre,description,duration_minutes,cover_image,
 (4,'Dune: Part Three','Sci-Fi','Demo project listing; screening times below are not official.',155,'assets/img/dune-part-3.png',NULL,0),
 (5,'Clayface','Horror','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',98,'assets/img/clayface.png',NULL,0),
 (6,'Pirates of the Caribbean: Dead Man''s Chest','Adventure','Demo project listing; screening times below are not official.',151,'assets/img/pirates-dead-mans-chest.png',NULL,0),
-(7,'The Forgotten Island','Drama','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',101,'assets/img/forgotten-island.svg',NULL,0),
-(8,'The Influencer Project','Satire','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',95,'assets/img/influencer-project.svg',NULL,0),
+(7,'The Forgotten Island','Drama','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',101,'https://placehold.co/400x600/101014/e94560/png?text=The+Forgotten+Island',NULL,0),
+(8,'The Influencer Project','Satire','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',95,'https://placehold.co/400x600/101014/e94560/png?text=The+Influencer',NULL,0),
 (9,'Street Fighter','Action','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',130,'assets/img/street-fighter.png',NULL,0),
-(10,'The Odyssey','Epic','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',166,'assets/img/odyssey.svg',NULL,0);
+(10,'The Odyssey','Epic','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',166,'https://placehold.co/400x600/101014/e94560/png?text=The+Odyssey',NULL,0);
 
 -- 6 auditoriums -----------------------------------------------------------
 INSERT INTO MovieHall(hall_id,name,description) VALUES

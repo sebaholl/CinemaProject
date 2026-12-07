@@ -17,21 +17,6 @@ function vm_showing_slot(Showing $s): array
 }
 
 // One poster card. Matches templates/partials/movie_card.php.
-function vm_movie_poster(Movie $movie): string
-{
-    $cover = $movie->getCoverImage();
-    // Older demo records use an external placeholder service that is not reliable.
-    if ($cover === null || str_starts_with($cover, 'https://placehold.co/')) {
-        $demoPosters = [
-            'The Forgotten Island' => 'forgotten-island.svg',
-            'The Influencer Project' => 'influencer-project.svg',
-            'The Odyssey' => 'odyssey.svg',
-        ];
-        return asset('img/' . ($demoPosters[$movie->getTitle()] ?? 'poster-fallback.svg'));
-    }
-    return $cover;
-}
-
 function vm_movie_card(Movie $m): array
 {
     return [
@@ -39,7 +24,7 @@ function vm_movie_card(Movie $m): array
         'title'    => $m->getTitle(),
         'genre'    => $m->getGenre(),
         'duration' => $m->getDurationMinutes(),
-        'poster'   => vm_movie_poster($m),
+        'poster'   => $m->getCoverImage() ?? 'https://placehold.co/400x600/101014/e94560/png?text=No+Poster',
     ];
 }
 
@@ -54,7 +39,8 @@ function vm_news_card(News $n, bool $highlight = false): array
         'category'   => $n->getCategory(),
         'title'      => $n->getTitle(),
         'excerpt'    => mb_strlen($desc) > 160 ? mb_substr($desc, 0, 157) . '…' : $desc,
-        'image'      => $n->getImage() ?? asset('img/news-fallback.svg'),
+        'image'      => $n->getImage()
+            ?? 'https://placehold.co/800x450/101014/e94560/png?text=' . rawurlencode($n->getTitle()),
         'link_text'  => 'Read more',
     ];
 }
@@ -87,7 +73,7 @@ function vm_week_schedule(array $weekShowings, array $movieById, array $days): a
         $schedule[] = [
             'id'       => $movie->getId(), // used for the #movie-<id> anchor on the front page
             'title'    => $movie->getTitle(),
-            'poster'   => vm_movie_poster($movie),
+            'poster'   => $movie->getCoverImage() ?? 'https://placehold.co/400x600/101014/e94560/png?text=No+Poster',
             'duration' => $movie->getDurationMinutes(),
             'days'     => $dayColumns,
         ];

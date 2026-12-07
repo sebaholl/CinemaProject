@@ -59,7 +59,7 @@ $showing = [
     'date_label' => format_showing_date($screening->getDate()),
     'backdrop'   => ($movie && $movie->getCoverImage())
         ? $movie->getCoverImage()
-        : asset('img/cinema-backdrop.svg'),
+        : 'https://images.alphacoders.com/141/thumb-1920-1412625.jpg',
     'price'      => $screening->getPriceKr(),
 ];
 

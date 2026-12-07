@@ -4,7 +4,7 @@
 // Background comes from the featured movie's backdrop_image; falls back to a generic image.
 $heroBg = !empty($featured['backdrop'])
     ? $featured['backdrop']
-    : asset('img/cinema-backdrop.svg');
+    : 'https://images.alphacoders.com/141/thumb-1920-1412625.jpg';
 ?>
 <section class="relative w-full -mt-20 overflow-hidden bg-surface-container-lowest">
     <!-- Background image with dark gradients on top -->
