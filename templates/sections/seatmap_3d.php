@@ -84,7 +84,7 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
                     <h2 class="bk-card__title">Your seats</h2>
 
                     <!-- The form posts the chosen seats to the shared checkout controller. -->
-                    <form id="booking-form" method="post" action="<?= e(url('checkout.php')) ?>">
+                    <form id="booking-form" method="post" action="<?= e(url('checkout.php')) ?>" data-auth-role="<?= e($bookingUser['role'] ?? 'guest') ?>" data-login-base="<?= e(url('login.php?return=')) ?>" data-booking-base="<?= e($backUrl) ?>">
                         <?= csrf_field() ?>
                         <input type="hidden" name="step" value="select">
                         <input type="hidden" name="showing_id" value="<?= (int) $showing['id'] ?>">
@@ -98,6 +98,13 @@ $backUrl = url('booking.php?showing_id=' . (int) $showing['id']); // back to the
                             <span class="bk-total__value" id="total-value">0 kr</span>
                         </div>
                         <p class="bk-hint" id="seats-hint">Select 2 seats.</p>
+                        <p id="checkout-login-notice" class="bk-login-notice" role="alert" hidden>
+                            <?php if ($bookingUser !== null): ?>
+                                Log out of your admin account and log in as a customer to book tickets.
+                            <?php else: ?>
+                                Please <a id="checkout-login-link" href="<?= e(url('login.php?return=' . rawurlencode($backUrl))) ?>">log in</a> or create a customer account to continue. Your seats will be restored in the 2D view if still available.
+                            <?php endif; ?>
+                        </p>
                         <button class="bk-checkout" id="checkout" type="submit" disabled>
                             <span>CONTINUE TO CHECKOUT</span>
                         </button>

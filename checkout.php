@@ -71,7 +71,13 @@ if ($user === null) {
 
 if ($user['role'] !== 'customer') {
     http_response_code(403);
-    exit('Customer account required to book seats.');
+    $returnShowingId = (int) ($_POST['showing_id']
+        ?? ($_SESSION['checkout']['showing_id'] ?? 0));
+    render_checkout_error(
+        'Please log out of your admin account and log in as a customer to book tickets.',
+        $returnShowingId
+    );
+    exit;
 }
 
 // ---------------------------------------------------------------------------

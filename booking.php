@@ -15,6 +15,7 @@ $view = (isset($_GET['view']) && $_GET['view'] === '3d')
     : '2d';
 
 $pdo         = Database::getInstance()->getConnection();
+$bookingUser = (new Auth($pdo))->currentUser();
 $showingRepo = new ShowingRepository($pdo);
 $screening   = $showingRepo->findById($showingId);
 
@@ -62,6 +63,8 @@ $showing = [
         : 'https://images.alphacoders.com/141/thumb-1920-1412625.jpg',
     'price'      => $screening->getPriceKr(),
 ];
+$bookingReturnUrl = url('booking.php?showing_id=' . (int) $showing['id']);
+$bookingLoginUrl = url('login.php?return=' . rawurlencode($bookingReturnUrl));
 
 // The 3D viewer has its own complete HTML document.
 if ($view === '3d') {

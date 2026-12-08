@@ -3,6 +3,10 @@
         Log in
     </h1>
 
+    <?php if (explode('?', $returnTo, 2)[0] === url('booking.php')): ?>
+        <p class="mt-space-md text-on-surface-variant">Log in with a customer account to continue booking your tickets.</p>
+    <?php endif; ?>
+
     <?php if ($error !== null): ?>
         <p role="alert" class="mt-space-md text-error">
             <?= e($error) ?>

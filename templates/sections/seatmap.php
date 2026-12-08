@@ -56,14 +56,16 @@ $seatLegend = [
         <!-- LEFT COLUMN -->
         <div class="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-24">
 
-            <!-- Member promo (links to the login page) -->
+            <!-- Customer login is needed before checkout. -->
+            <?php if ($bookingUser === null): ?>
             <div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low border border-surface-container-highest/30">
                 <div class="flex flex-col gap-space-xs">
-                    <h2 class="font-body-bold text-body-bold text-on-surface">Sign in to Lumen Club</h2>
-                    <p class="font-caption-label text-caption-label text-on-surface-variant">Members save up to 10 kr on every ticket and always get the lowest price.</p>
+                    <h2 class="font-body-bold text-body-bold text-on-surface">Log in to book tickets</h2>
+                    <p class="font-caption-label text-caption-label text-on-surface-variant">You can choose seats now. Log in as a customer before checkout.</p>
                 </div>
-                <a href="<?= e(url('login.php')) ?>" class="shrink-0 inline-flex items-center justify-center px-space-md py-space-xs rounded-xl bg-primary-container text-on-primary font-body-bold text-caption-label uppercase tracking-wider hover:bg-primary transition-colors">Log In</a>
+                <a href="<?= e($bookingLoginUrl) ?>" class="shrink-0 inline-flex items-center justify-center px-space-md py-space-xs rounded-xl bg-primary-container text-on-primary font-body-bold text-caption-label uppercase tracking-wider hover:bg-primary transition-colors">Log In</a>
             </div>
+            <?php endif; ?>
 
             <!-- Ticket quantity -->
             <div class="p-space-lg rounded-xl bg-surface-container-low border border-surface-container-highest/30">
@@ -89,7 +91,7 @@ $seatLegend = [
             </div>
 
             <!-- Order summary -->
-            <form id="booking-form" method="post" action="<?= e(url('checkout.php')) ?>" class="p-space-lg rounded-xl bg-surface-container-low border border-surface-container-highest/30 flex flex-col gap-space-md">
+            <form id="booking-form" method="post" action="<?= e(url('checkout.php')) ?>" data-auth-role="<?= e($bookingUser['role'] ?? 'guest') ?>" data-login-base="<?= e(url('login.php?return=')) ?>" data-booking-base="<?= e($bookingReturnUrl) ?>" class="p-space-lg rounded-xl bg-surface-container-low border border-surface-container-highest/30 flex flex-col gap-space-md">
                 <?= csrf_field() ?>
                 <input type="hidden" name="step" value="select">
                 <input type="hidden" name="showing_id" value="<?= (int) $showing['id'] ?>">
@@ -107,6 +109,14 @@ $seatLegend = [
                 </div>
 
                 <p id="selected-hint" class="font-caption-label text-caption-label text-secondary">Select 2 seats from the plan.</p>
+
+                <p id="checkout-login-notice" role="alert" hidden class="rounded-xl border border-primary-container/50 bg-primary-container/10 p-space-md text-caption-label text-on-surface">
+                    <?php if ($bookingUser !== null): ?>
+                        Please log out of your admin account and log in as a customer to book tickets.
+                    <?php else: ?>
+                        Please <a id="checkout-login-link" href="<?= e($bookingLoginUrl) ?>" class="text-primary underline">log in</a> or create a customer account to continue. Your selected seats will be restored when you return, if still available.
+                    <?php endif; ?>
+                </p>
 
                 <!-- Shown once seats are picked. Opens the 3D view from the middle of the group. -->
                 <a href="<?= e($view3dUrl) ?>" id="seat-view-link" data-base="<?= e($view3dUrl) ?>" hidden

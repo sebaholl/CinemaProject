@@ -212,6 +212,9 @@ button { color: inherit; }
 .bk-checkout:not(:disabled) { color: #fff; background: var(--rose); cursor: pointer; }
 .bk-checkout:not(:disabled):hover { background: var(--rose-hover); }
 
+.bk-login-notice { margin-top: 16px; padding: 12px; border: 1px solid var(--rose); border-radius: 12px; color: #f4e9e9; line-height: 1.5; }
+.bk-login-notice a { color: #ff8293; text-decoration: underline; }
+
 .toast {
   position: fixed;
   z-index: 30;

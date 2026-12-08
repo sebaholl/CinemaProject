@@ -11,6 +11,9 @@
     var totalEl     = document.getElementById('selected-total');
     var hintEl      = document.getElementById('selected-hint');
     var fieldEl     = document.getElementById('seats-field');
+    var bookingForm = document.getElementById('booking-form');
+    var loginNotice = document.getElementById('checkout-login-notice');
+    var loginLink = document.getElementById('checkout-login-link');
     var continueBtn = document.getElementById('continue-btn');
     var decBtn = document.querySelector('[data-step="dec"]');
     var incBtn = document.querySelector('[data-step="inc"]');
@@ -191,6 +194,17 @@
 
     decBtn.addEventListener('click', function () { setTarget(target - 1); });
     incBtn.addEventListener('click', function () { setTarget(target + 1); });
+
+    bookingForm.addEventListener('submit', function (event) {
+        if (bookingForm.dataset.authRole === 'customer') return;
+        event.preventDefault();
+        loginNotice.hidden = false;
+        if (loginLink) {
+            var returnTo = bookingForm.dataset.bookingBase + '&seats=' + fieldEl.value;
+            loginLink.href = bookingForm.dataset.loginBase + encodeURIComponent(returnTo);
+        }
+        loginNotice.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
 
     // Coming back from the 3D view: ?seats=12,13,14 restores that selection.
     // Only used if every seat is still free; the server re-checks everything at checkout anyway.

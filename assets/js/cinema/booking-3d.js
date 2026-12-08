@@ -29,6 +29,8 @@ const elements = {
   totalValue: document.querySelector('#total-value'),
   checkout: document.querySelector('#checkout'),
   form: document.querySelector('#booking-form'),
+  loginNotice: document.querySelector('#checkout-login-notice'),
+  loginLink: document.querySelector('#checkout-login-link'),
   seatsField: document.querySelector('#seats-field'),
   back2d: document.querySelector('#back-2d'),
 };
@@ -331,6 +333,16 @@ elements.form?.addEventListener('submit', (event) => {
   if (wouldLeaveSingleGap(selectedSeats.map((s) => s.seatId))) {
     event.preventDefault();
     showToast('Please avoid leaving a single empty seat between booked seats.');
+    return;
+  }
+  if (elements.form.dataset.authRole !== 'customer') {
+    event.preventDefault();
+    elements.loginNotice.hidden = false;
+    if (elements.loginLink) {
+      const returnTo = `${elements.form.dataset.bookingBase}&seats=${elements.seatsField.value}`;
+      elements.loginLink.href = elements.form.dataset.loginBase + encodeURIComponent(returnTo);
+    }
+    elements.loginNotice.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   // Otherwise the form submits normally to checkout.php (server re-checks everything).
 });
