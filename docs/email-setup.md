@@ -9,7 +9,8 @@ the error is logged and the customer still gets the confirmation page.
 
 ## Choosing how mail is sent
 
-One setting in `config/config.php` → `mail.driver`:
+Set `mail.driver` in your private `config/local.php` (the committed development
+default is `file`):
 
 | Driver | What it does | When to use it |
 |---|---|---|
@@ -46,8 +47,8 @@ Hence the `api` driver: Mailtrap also accepts mail over plain HTTPS, which is op
    cp config/local.example.php config/local.php
    ```
 
-   Then edit `config/local.php` and put your token in `mail.api.token`. If your
-   inbox id differs from the one in `config.php`, set `mail.api.endpoint` there too.
+   Then edit `config/local.php`: set `mail.driver` to `api`, and provide both
+   `mail.api.endpoint` (including your sandbox inbox ID) and `mail.api.token`.
 5. Check it:
 
    ```
@@ -65,15 +66,14 @@ Hence the `api` driver: Mailtrap also accepts mail over plain HTTPS, which is op
 
 ## Reading mail with the `file` driver
 
-`mailbox.php` lists everything in `storage/mail/` and previews it. It requires a
-login and 404s unless the driver is `file`, so it does not exist on the live server.
+`mailbox.php` lists everything in `storage/mail/` and previews it. It requires an
+admin login and 404s unless the driver is `file`. Configure a real delivery driver
+on the live server so contact messages reach the owner.
 You can also just double-click a `.eml` file — Mail opens it as a recipient sees it.
 
-`storage/mail/` must be writable by Apache (which runs as `daemon`):
-
-```
-chmod 777 storage storage/mail
-```
+`storage/mail/` must be writable by the PHP process. Give that process write
+access through normal file ownership and group permissions; do not make the
+directory world-writable.
 
 Without that, sends throw, the booking still succeeds, and the log says
 `Mail spool directory is not writable`.
@@ -90,15 +90,21 @@ It returns an array shaped like `$config`, and only the keys it sets are replace
 ```php
 <?php
 return [
-    'mail' => ['api' => ['token' => 'your-token-here']],
+    'mail' => [
+        'driver' => 'api',
+        'api' => [
+            'endpoint' => 'https://sandbox.api.mailtrap.io/api/send/YOUR_INBOX_ID',
+            'token' => 'your-token-here',
+        ],
+    ],
 ];
 ```
 
 Two consequences worth knowing:
 
-- **A teammate without the file is not broken.** The token falls back to empty, the
-  send fails with a clear message, and the booking still succeeds — they just see the
-  "could not email" notice. `php tests/send_test_email.php` tells them what to do.
+- **A teammate without the file is not broken.** The default `file` driver writes
+  messages locally; it does not send them to a real inbox. An admin can inspect
+  them with `mailbox.php`.
 - **`base_url` can live here too.** It is the setting that keeps changing between
   branches (`/CinemaProject` vs `/DWP/CinemaProject`). Set it once in `local.php` and
   stop editing `config.php` for it. The merge runs before `BASE_URL` is defined.
