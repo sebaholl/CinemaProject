@@ -35,87 +35,97 @@
         </div>
     </dl>
 
-    <h2 class="mt-space-xl font-headline-lg text-subheading text-on-surface">
-        Edit account details
-    </h2>
+    <section class="mt-space-xl rounded-xl bg-surface-container-low p-6">
+        <h2 class="font-headline-lg text-subheading text-on-surface">
+            Edit account details
+        </h2>
 
-    <form method="post"
-          action="<?= e(url('profile.php')) ?>"
-          class="mt-space-md flex flex-col gap-space-md">
-        <?= csrf_field() ?>
-        <input type="hidden" name="action" value="details">
+        <form method="post"
+              action="<?= e(url('profile.php')) ?>"
+              class="mt-space-md flex flex-col gap-space-md">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="details">
 
-        <label class="flex flex-col gap-space-xs">
-            First name
-            <input name="first_name"
-                   required
-                   maxlength="100"
-                   value="<?= e($customer['first_name']) ?>">
-        </label>
+            <label class="flex flex-col gap-space-xs">
+                First name
+                <input name="first_name"
+                       required
+                       maxlength="100"
+                       value="<?= e($customer['first_name']) ?>"
+                       class="w-full rounded-lg bg-surface-container-high text-on-surface p-3">
+            </label>
 
-        <label class="flex flex-col gap-space-xs">
-            Last name
-            <input name="last_name"
-                   required
-                   maxlength="100"
-                   value="<?= e($customer['last_name']) ?>">
-        </label>
+            <label class="flex flex-col gap-space-xs">
+                Last name
+                <input name="last_name"
+                       required
+                       maxlength="100"
+                       value="<?= e($customer['last_name']) ?>"
+                       class="w-full rounded-lg bg-surface-container-high text-on-surface p-3">
+            </label>
 
-        <label class="flex flex-col gap-space-xs">
-            Email
-            <input type="email"
-                   name="email"
-                   required
-                   maxlength="254"
-                   value="<?= e($customer['email']) ?>">
-        </label>
+            <label class="flex flex-col gap-space-xs">
+                Email
+                <input type="email"
+                       name="email"
+                       required
+                       maxlength="254"
+                       value="<?= e($customer['email']) ?>"
+                       class="w-full rounded-lg bg-surface-container-high text-on-surface p-3">
+            </label>
 
-        <button type="submit"
-                class="px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary">
-            Save details
-        </button>
-    </form>
+            <button type="submit"
+                    class="self-start rounded-xl bg-primary-container px-5 py-3 text-on-primary">
+                Save details
+            </button>
+        </form>
+    </section>
 
-    <h2 class="mt-space-xl font-headline-lg text-subheading text-on-surface">
-        Change password
-    </h2>
-
-    <form method="post"
-          action="<?= e(url('profile.php')) ?>"
-          class="mt-space-md flex flex-col gap-space-md">
-        <?= csrf_field() ?>
-        <input type="hidden" name="action" value="password">
-
-        <label class="flex flex-col gap-space-xs">
-            Current password
-            <input type="password"
-                   name="current_password"
-                   required
-                   autocomplete="current-password">
-        </label>
-
-        <label class="flex flex-col gap-space-xs">
-            New password
-            <input type="password"
-                   name="new_password"
-                   required
-                   minlength="12"
-                   autocomplete="new-password">
-        </label>
-
-        <label class="flex flex-col gap-space-xs">
-            Confirm new password
-            <input type="password"
-                   name="confirm_password"
-                   required
-                   autocomplete="new-password">
-        </label>
-
-        <button type="submit"
-                class="px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary">
+    <section class="mt-space-xl rounded-xl bg-surface-container-low p-6">
+        <h2 class="font-headline-lg text-subheading text-on-surface">
             Change password
-        </button>
-    </form>
+        </h2>
+
+        <form method="post"
+              action="<?= e(url('profile.php')) ?>"
+              class="mt-space-md flex flex-col gap-space-md">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="password">
+
+            <label class="flex flex-col gap-space-xs">
+                Current password
+                <input type="password"
+                       name="current_password"
+                       required
+                       autocomplete="current-password"
+                       class="w-full rounded-lg bg-surface-container-high text-on-surface p-3">
+            </label>
+
+            <label class="flex flex-col gap-space-xs">
+                New password
+                <input type="password"
+                       name="new_password"
+                       required
+                       minlength="12"
+                       autocomplete="new-password"
+                       class="w-full rounded-lg bg-surface-container-high text-on-surface p-3">
+            </label>
+
+            <label class="flex flex-col gap-space-xs">
+                Confirm new password
+                <input type="password"
+                       name="confirm_password"
+                       required
+                       autocomplete="new-password"
+                       class="w-full rounded-lg bg-surface-container-high text-on-surface p-3">
+            </label>
+
+            <button type="submit"
+                    class="self-start rounded-xl bg-primary-container px-5 py-3 text-on-primary">
+                Change password
+            </button>
+        </form>
+    </section>
 
     <h2 class="mt-space-xl font-headline-lg text-subheading text-on-surface">
         My bookings
