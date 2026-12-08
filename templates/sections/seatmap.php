@@ -11,7 +11,6 @@ foreach ($seatRows as $row) {
     }
 }
 
-$backUrl = url('booking.php?showing_id=' . (int) $showing['id']);                 // 2D view
 $view3dUrl = url('booking.php?showing_id=' . (int) $showing['id'] . '&view=3d');  // 3D view
 
 // Legend for the seating plan (matches the .seat CSS colours).
@@ -109,6 +108,13 @@ $seatLegend = [
 
                 <p id="selected-hint" class="font-caption-label text-caption-label text-secondary">Select 2 seats from the plan.</p>
 
+                <!-- Shown once seats are picked. Opens the 3D view from the middle of the group. -->
+                <a href="<?= e($view3dUrl) ?>" id="seat-view-link" data-base="<?= e($view3dUrl) ?>" hidden
+                   class="w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-space-sm rounded-xl border border-primary-container/60 text-on-surface font-body-bold text-caption-label hover:bg-primary-container/10 transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-primary">visibility</span>
+                    <span id="seat-view-label">See the view from your seat in 3D</span>
+                </a>
+
                 <button type="submit" id="continue-btn" disabled
                         class="w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-space-md rounded-xl bg-primary-container text-on-primary font-body-bold text-caption-label uppercase tracking-wider hover:bg-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
                     <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
@@ -121,9 +127,20 @@ $seatLegend = [
         <div class="lg:col-span-8">
             <div class="rounded-xl bg-surface-container-low border border-surface-container-highest/30 p-space-lg md:p-space-xl">
 
-                <div class="flex items-center justify-between gap-space-md">
-                    <h2 class="font-headline-lg text-subheading text-on-surface tracking-tight">Choose your seats</h2>
-                    <span class="font-caption-label text-caption-label text-on-surface-variant"><?= (int) $availableCount ?> seats available</span>
+                <div class="flex flex-wrap items-center justify-between gap-x-space-md gap-y-space-sm">
+                    <div class="flex flex-col">
+                        <h2 class="font-headline-lg text-subheading text-on-surface tracking-tight">Choose your seats</h2>
+                        <span class="font-caption-label text-caption-label text-on-surface-variant"><?= (int) $availableCount ?> seats available</span>
+                    </div>
+
+                    <!-- Link to the 3D view: same seats, a different way to look at them. booking.js adds
+                         the current selection to the 3D link so nothing is lost on switching. -->
+                    <nav aria-label="Seat map view" class="view-toggle">
+                        <a href="<?= e($view3dUrl) ?>" data-3d-link class="view-toggle__item view-toggle__item--3d">
+                            <span class="material-symbols-outlined text-[20px]">view_in_ar</span>
+                            3D view
+                        </a>
+                    </nav>
                 </div>
 
                 <!-- Legend (sits right under the heading) -->
@@ -178,21 +195,6 @@ $seatLegend = [
         </div>
     </div>
 </section>
-
-<!-- Floating toggle between the 2D plan and the 3D viewer -->
-<?php if ($view === '3d'): ?>
-    <a href="<?= e($backUrl) ?>"
-       class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-space-xs pl-space-md pr-space-lg py-space-md rounded-xl bg-surface-container-high text-on-surface font-body-bold text-caption-label uppercase tracking-wider shadow-[0_6px_24px_rgba(0,0,0,0.5)] hover:bg-surface-container-highest transition-colors">
-        <span class="material-symbols-outlined text-[20px]">grid_view</span>
-        Back to seat map
-    </a>
-<?php else: ?>
-    <a href="<?= e($view3dUrl) ?>"
-       class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-space-xs pl-space-md pr-space-lg py-space-md rounded-xl bg-primary-container text-on-primary font-body-bold text-caption-label uppercase tracking-wider shadow-[0_6px_24px_rgba(255,81,103,0.4)] hover:bg-primary transition-colors">
-        <span class="material-symbols-outlined text-[20px]">view_in_ar</span>
-        View in 3D
-    </a>
-<?php endif; ?>
 
 <?php if ($view !== '3d'): ?>
     <script src="<?= e(asset('js/booking.js')) ?>"></script>

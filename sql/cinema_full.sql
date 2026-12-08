@@ -312,7 +312,7 @@ INSERT INTO AdminUser(admin_id,name,login,password_hash) VALUES(1,'Demo Admin','
 INSERT INTO Movie(movie_id,title,genre,description,duration_minutes,cover_image,backdrop_image,is_featured) VALUES
 (1,'Avengers: Doomsday','Action','Demo project listing; screening times below are not official.',150,'assets/img/avengers-doomsday.png',NULL,0),
 (2,'Spider-Man: Brand New Day','Action','Demo project listing; screening times below are not official.',120,'assets/img/spiderman-brand-new-day.png','assets/img/spiderman-brand-new-day-hero.png',1),
-(4,'Dune: Part Three','Sci-Fi','Demo project listing; screening times below are not official.',155,'assets/img/dune-part-3.png',NULL,0),
+(4,'Dune: Part Three','Sci-Fi','Demo project listing; screening times below are not official.',155,'assets/img/dune-part-3.png','https://cdn.mos.cms.futurecdn.net/9pXQP4TmgPtb4PHyoQJhRj-1920-80.jpg.webp',0),
 (5,'Clayface','Horror','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',98,'assets/img/clayface.png',NULL,0),
 (6,'Pirates of the Caribbean: Dead Man''s Chest','Adventure','Demo project listing; screening times below are not official.',151,'assets/img/pirates-dead-mans-chest.png',NULL,0),
 (7,'The Forgotten Island','Drama','Listed in Esbjerg Broen cinema programme on 4 November 2026. Demo project listing; screening times below are not official.',101,'https://placehold.co/400x600/101014/e94560/png?text=The+Forgotten+Island',NULL,0),

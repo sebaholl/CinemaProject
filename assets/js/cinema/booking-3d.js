@@ -30,6 +30,7 @@ const elements = {
   checkout: document.querySelector('#checkout'),
   form: document.querySelector('#booking-form'),
   seatsField: document.querySelector('#seats-field'),
+  back2d: document.querySelector('#back-2d'),
 };
 
 // Seat colours, mirrored from CinemaScene's own palette so we can repaint seats for
@@ -139,6 +140,12 @@ function renderBooking() {
     }
   }
   if (elements.checkout) elements.checkout.disabled = count === 0 || remaining > 0;
+
+  // "Return to 2D view" carries the current seats back to the seat plan (?seats=ids).
+  if (elements.back2d) {
+    const base = elements.back2d.dataset.base;
+    elements.back2d.href = count ? `${base}&seats=${selectedSeats.map((s) => s.seatId).join(',')}` : base;
+  }
 }
 
 // Paint the given block as the current selection, clearing any previous selection.
@@ -250,7 +257,33 @@ function startScene(data) {
   });
 
   installBlockBehaviour();
+  restoreFromUrl();
   renderBooking();
+}
+
+// Coming from the 2D plan: ?seats=12,13,14 pre-selects those seats, and
+// ?seat_view=13 flies the camera to that seat to show the view of the screen.
+// Anything that does not match a free seat is ignored (the server re-checks at checkout).
+function restoreFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const ids = (params.get('seats') || '').split(',').map((id) => id.trim()).filter(Boolean);
+  if (!ids.length || ids.length > MAX_TICKETS) return;
+
+  const block = ids.map((id) => allSeats.find((s) => String(s.seatId) === id));
+  if (block.some((s) => !s || s.status !== 'available')) return;
+
+  ticketCount = block.length;
+  if (elements.ticketCount) elements.ticketCount.textContent = ticketCount;
+  anchorSeat = block[0];
+  selectBlockInScene(block);
+
+  const viewId = params.get('seat_view');
+  const viewSeat = viewId && block.find((s) => String(s.seatId) === viewId);
+  if (viewSeat) {
+    // The engine's seat-view camera reads `selectedSeat`; the prototype never sets it.
+    cinema.selectedSeat = viewSeat;
+    cinema.previewSelectedSeat();
+  }
 }
 
 function showSceneError(message) {

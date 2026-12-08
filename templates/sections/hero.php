@@ -7,14 +7,16 @@ $heroBg = !empty($featured['backdrop'])
     : 'https://images.alphacoders.com/141/thumb-1920-1412625.jpg';
 ?>
 <section class="relative w-full -mt-20 overflow-hidden bg-surface-container-lowest">
-    <!-- Background image with dark gradients on top -->
-    <div class="absolute inset-0 z-0">
-        <div class="w-full h-full bg-contain bg-no-repeat bg-center md:bg-right opacity-30 filter blur-sm" style="background-image: url('<?= e($heroBg) ?>');"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/80 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/70 to-transparent"></div>
-    </div>
+    <!-- Top block: title + showtimes. The backdrop lives only in here, so it ends right above the poster row. -->
+    <div class="relative w-full">
+        <div class="absolute inset-0 z-0">
+            <div class="w-full h-full bg-cover bg-center bg-no-repeat opacity-40" style="background-image: url('<?= e($heroBg) ?>');"></div>
+            <!-- Fade into the page colour at the bottom, and darken the left so the text stays readable -->
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/60 to-transparent"></div>
+        </div>
 
-    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pt-36 pb-space-xl flex flex-col justify-between">
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pt-36 pb-space-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
             <div class="lg:col-span-7 flex flex-col gap-space-md">
                 <h1 class="font-display-xl text-display-xl text-on-surface tracking-tight uppercase"><?= e($featured['title']) ?></h1>
@@ -59,8 +61,12 @@ $heroBg = !empty($featured['backdrop'])
             </div>
         </div>
 
+    </div>
+    </div><!-- end top block -->
+
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pb-space-xl">
         <!-- Poster row -->
-        <div class="w-full pt-space-xl">
+        <div class="w-full">
             <div class="flex items-center justify-between pb-space-sm">
                 <span class="font-eyebrow-caps text-eyebrow-caps text-on-surface-variant uppercase tracking-widest">Now Showing in <?= e(SITE_NAME) ?> Auditoriums</span>
             </div>
