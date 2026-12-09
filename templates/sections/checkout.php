@@ -98,7 +98,7 @@ $cardError = $cardError ?? null;
 
                 <div class="flex flex-col gap-space-xs">
                     <label for="card-expiry" class="font-caption-label text-caption-label text-on-surface-variant">Expiry date / CVC</label>
-                    <div class="flex gap-space-md">
+                    <div class="checkout-card-fields flex gap-space-md">
                         <input type="text" id="card-expiry" name="card_expiry" required aria-label="Expiry date"
                                class="w-full h-11 px-space-md rounded-md bg-surface-container-high border border-surface-container-highest/30 text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary"
                                placeholder="12/29">
