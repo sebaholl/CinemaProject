@@ -33,8 +33,7 @@ $navIdle   = 'font-body-regular text-body-regular text-on-surface-variant hover:
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="<?= e(asset('js/tailwind-config.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset('css/tailwind.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
 </head>
 <body class="bg-surface-container-lowest font-body-regular text-body-regular text-on-surface antialiased">

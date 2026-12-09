@@ -19,8 +19,7 @@ $adminLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?> | <?= e(SITE_NAME) ?></title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="<?= e(asset('js/tailwind-config.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset('css/tailwind.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
 </head>
 <body class="bg-surface-container-lowest text-on-surface antialiased">

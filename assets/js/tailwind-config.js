@@ -1,4 +1,4 @@
-// Tailwind theme (colors, fonts, spacing). Must load after the Tailwind CDN script.
+// Shared theme used by tailwind.config.cjs when building assets/css/tailwind.css.
 tailwind.config = {
     darkMode: "class",
     theme: {
