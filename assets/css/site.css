@@ -89,7 +89,8 @@ main > :last-child {
 /* A usable menu and one selected programme day on narrow screens. */
 .mobile-menu { display: none; }
 @media (max-width: 767px) {
-    .site-logo { max-width: 42vw; height: auto; max-height: 2.5rem; }
+    .site-logo { max-width: 38vw; height: auto; max-height: 2.5rem; }
+    .header-auth-action { white-space: nowrap; padding-left: .75rem; padding-right: .75rem; }
     .mobile-menu { display: block; order: 3; }
     .mobile-menu summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: pointer; list-style: none; border-radius: .75rem; background: #282a2e; }
     .mobile-menu summary::-webkit-details-marker { display: none; }

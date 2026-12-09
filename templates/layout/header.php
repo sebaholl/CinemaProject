@@ -79,13 +79,13 @@ $navIdle   = 'font-body-regular text-body-regular text-on-surface-variant hover:
         <form method="post" action="<?= e(url('logout.php')) ?>">
             <?= csrf_field() ?>
             <button type="submit"
-                    class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary">
+                    class="header-auth-action px-space-md py-space-xs rounded-full bg-primary-container text-on-primary">
                 Log out
             </button>
         </form>
     <?php else: ?>
         <a href="<?= e(url('login.php')) ?>"
-           class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary">
+           class="header-auth-action px-space-md py-space-xs rounded-full bg-primary-container text-on-primary">
             Log in
         </a>
     <?php endif; ?>
