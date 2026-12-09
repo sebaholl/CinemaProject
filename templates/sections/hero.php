@@ -19,7 +19,7 @@ $heroBg = !empty($featured['backdrop'])
     <div class="relative z-10 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pt-36 pb-space-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
             <div class="lg:col-span-7 flex flex-col gap-space-md">
-                <h1 class="font-display-xl text-display-xl text-on-surface tracking-tight uppercase"><?= e($featured['title']) ?></h1>
+                <h1 class="hero-title font-display-xl text-display-xl text-on-surface tracking-tight uppercase"><?= e($featured['title']) ?></h1>
 
                 <div class="flex flex-wrap items-center gap-y-space-xs gap-x-space-md text-on-surface-variant font-caption-label text-caption-label">
                     <span class="flex items-center gap-1">

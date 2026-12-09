@@ -6,7 +6,7 @@ $badgeClasses = $event['highlight']
 ?>
 <article class="flex flex-col bg-surface-container-low rounded-2xl overflow-hidden shadow-md group hover:bg-surface-container transition-colors">
     <div class="aspect-[16/9] w-full relative overflow-hidden bg-surface-container">
-        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="<?= e($event['title']) ?>" src="<?= e($event['image']) ?>">
+        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="<?= e($event['title']) ?>" src="<?= e($event['image']) ?>" width="800" height="450" loading="lazy" decoding="async">
         <div class="absolute top-space-sm left-space-sm px-space-sm py-1 rounded-full <?= $badgeClasses ?> font-eyebrow-caps text-eyebrow-caps uppercase">
             <?= e($event['date_label']) ?>
         </div>

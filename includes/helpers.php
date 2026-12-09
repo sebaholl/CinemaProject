@@ -55,6 +55,23 @@ function asset(string $path): string
     return $url;
 }
 
+// Prefer the smaller JPEG copy for bundled PNG posters. Existing database
+// values remain valid, and uploaded/external images keep their original URL.
+function display_image(?string $path): ?string
+{
+    if ($path === null || $path === '') {
+        return $path;
+    }
+    if (str_starts_with($path, 'assets/img/')) {
+        $jpeg = preg_replace('/\.png$/i', '.jpg', $path);
+        if ($jpeg !== null && $jpeg !== $path && is_file(__DIR__ . '/../' . $jpeg)) {
+            return asset(substr($jpeg, strlen('assets/')));
+        }
+        return asset(substr($path, strlen('assets/')));
+    }
+    return $path;
+}
+
 // 105 -> "1h 45m"
 function format_duration(int $minutes): string
 {

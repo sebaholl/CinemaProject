@@ -185,6 +185,7 @@ $seatLegend = [
                     </div>
 
                     <!-- Rows -->
+                    <p class="seat-scroll-hint mt-space-sm mb-space-sm text-on-surface-variant text-sm">Swipe sideways to see every seat.</p>
                     <div class="w-full overflow-x-auto">
                         <div class="mx-auto flex flex-col items-center gap-space-xs min-w-[640px] w-fit">
                             <?php foreach ($seatRows as $row): ?>

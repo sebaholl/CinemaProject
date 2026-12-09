@@ -81,6 +81,35 @@ main > :last-child {
     gap: 0.25rem;
 }
 .day-col { scroll-snap-align: start; }
+.mobile-empty-day, .mobile-day-select { display: none !important; }
+
+/* A usable menu and one selected programme day on narrow screens. */
+.mobile-menu { display: none; }
+@media (max-width: 767px) {
+    .site-logo { max-width: 42vw; height: auto; max-height: 2.5rem; }
+    .mobile-menu { display: block; order: 3; }
+    .mobile-menu summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: pointer; list-style: none; border-radius: .75rem; background: #282a2e; }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu nav { position: absolute; top: 100%; left: 0; right: 0; padding: 1rem; background: #1a1c20; box-shadow: 0 12px 20px rgba(0,0,0,.4); display: grid; gap: .5rem; }
+    .mobile-menu nav a { display: block; padding: .8rem 1rem; border-radius: .5rem; color: #e2e2e8; }
+    .mobile-menu nav a[aria-current="page"] { background: #ff5167; color: #680019; }
+    .desktop-profile-link { display: none; }
+    .date-pills { display: none !important; }
+    .mobile-day-select { display: block !important; width: 100%; padding: .8rem 1rem; border: 1px solid #5a4041; border-radius: .75rem; background: #282a2e; color: #e2e2e8; font: inherit; }
+    .movie-row { min-width: 0 !important; flex-wrap: wrap; }
+    .showtime-movie { width: 100% !important; flex-direction: row !important; align-items: center; gap: 1rem; }
+    .showtime-poster { width: 56px !important; flex: 0 0 56px; }
+    .showtime-arrow { display: none !important; }
+    .day-viewport { flex: 0 0 100%; overflow: visible; }
+    .day-track { display: block; }
+    .day-col { display: none !important; }
+    .day-col.is-mobile-day { display: block !important; }
+    .day-col a, .day-col > div:last-child > div { min-height: 44px; }
+    .mobile-empty-day { display: block !important; padding: .5rem; }
+    .seat-scroll-hint { display: block; }
+    .hero-title { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.1; overflow-wrap: anywhere; }
+}
+@media (min-width: 768px) { .seat-scroll-hint { display: none; } }
 
 /* --- Front page: poster cards scroll to the movie's row in the showtimes --- */
 html {

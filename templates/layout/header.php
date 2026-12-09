@@ -24,6 +24,10 @@ $navIdle   = 'font-body-regular text-body-regular text-on-surface-variant hover:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?> | <?= e(SITE_NAME) ?></title>
 
+    <?php if ($currentPage === 'home' && !empty($featured['backdrop'])): ?>
+        <link rel="preload" as="image" href="<?= e($featured['backdrop']) ?>" fetchpriority="high">
+    <?php endif; ?>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
@@ -39,7 +43,7 @@ $navIdle   = 'font-body-regular text-body-regular text-on-surface-variant hover:
     <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-space-lg">
         <div class="flex items-center gap-space-md">
             <a href="<?= e(url('index.php')) ?>">
-                <img alt="<?= e(SITE_NAME) ?> Logo" class="h-10 md:h-12 w-auto object-contain" src="<?= e(asset('img/logo.png')) ?>">
+                <img alt="<?= e(SITE_NAME) ?> Logo" class="site-logo h-10 md:h-12 w-auto object-contain" src="<?= e(asset('img/logo.png')) ?>" width="1067" height="180">
             </a>
         </div>
 
@@ -51,12 +55,23 @@ $navIdle   = 'font-body-regular text-body-regular text-on-surface-variant hover:
             <?php endforeach; ?>
         </nav>
 
+        <details class="mobile-menu">
+            <summary aria-label="Open navigation menu"><span class="material-symbols-outlined" aria-hidden="true">menu</span><span class="sr-only">Menu</span></summary>
+            <nav aria-label="Mobile navigation">
+                <?php foreach ($navItems as $key => [$label, $page]): ?>
+                    <a href="<?= e(url($page)) ?>" <?= $key === $currentPage ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
+                <?php endforeach; ?>
+                <?php if ($navUser !== null && $navUser['role'] === 'customer'): ?>
+                    <a href="<?= e(url('profile.php')) ?>">My profile</a>
+                <?php endif; ?>
+            </nav>
+        </details>
+
         <div class="flex items-center gap-space-md">
             <div class="flex items-center gap-space-sm">
     <?php if ($navUser !== null): ?>
         <?php if ($navUser['role'] === 'customer'): ?>
-            <a href="<?= e(url('profile.php')) ?>"
-               class="px-space-md py-space-xs text-on-surface">
+            <a href="<?= e(url('profile.php')) ?>" class="desktop-profile-link px-space-md py-space-xs text-on-surface">
                 My profile
             </a>
         <?php endif; ?>

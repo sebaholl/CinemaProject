@@ -38,7 +38,7 @@ $featured = $featuredMovie
         'title' => $featuredMovie->getTitle(),
         'duration' => $featuredMovie->getDurationMinutes(),
         'description' => $featuredMovie->getDescription(),
-        'backdrop' => $featuredMovie->getBackdropImage(),
+        'backdrop' => display_image($featuredMovie->getBackdropImage()),
     ]
     : [
         'title' => SITE_NAME,

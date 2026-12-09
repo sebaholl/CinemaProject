@@ -8,7 +8,7 @@ $posterClasses = $isActive
 ?>
 <<?= $cardHref ? 'a href="' . e($cardHref) . '"' : 'div' ?> class="group flex flex-col gap-space-xs cursor-pointer">
     <div class="aspect-[2/3] w-full rounded-lg overflow-hidden relative shadow-lg <?= $posterClasses ?>">
-        <img class="w-full h-full object-cover" alt="Poster for <?= e($movie['title']) ?>" src="<?= e($movie['poster']) ?>">
+        <img class="w-full h-full object-cover" alt="Poster for <?= e($movie['title']) ?>" src="<?= e($movie['poster']) ?>" width="600" height="900" loading="lazy" decoding="async">
     </div>
     <div class="flex flex-col">
         <h2 class="font-body-bold text-caption-label text-on-surface truncate group-hover:text-primary transition-colors"><?= e($movie['title']) ?></h2>
